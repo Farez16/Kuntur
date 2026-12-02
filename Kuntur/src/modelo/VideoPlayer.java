@@ -18,7 +18,7 @@ public class VideoPlayer extends Application {
         Scene scene = new Scene(controlador.getVista(), 400, 400); // Ajustar el tamaño según sea necesario
 
         // Configurar el escenario
-        primaryStage.setTitle("Mi Aplicación con Video");
+        primaryStage.setTitle("Kuntur - Video");
         primaryStage.setScene(scene);
         primaryStage.setOnCloseRequest(event -> {
             controlador.dispose(); // Liberar recursos del MediaPlayer

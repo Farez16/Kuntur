@@ -252,7 +252,7 @@ public class Ventana_Tutorias_Finalizadas extends javax.swing.JFrame {
 
         jLabel3.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
         jLabel3.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel3.setText("CALIFICA TUS TUTORIAS");
+        jLabel3.setText("CALIFICA TUS TUTORÍAS");
         fondoazul.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(450, 10, 420, -1));
 
         jLabel11.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/LogoKUn60x60.png"))); // NOI18N
@@ -262,7 +262,7 @@ public class Ventana_Tutorias_Finalizadas extends javax.swing.JFrame {
         btnsalir.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         btnsalir.setForeground(new java.awt.Color(255, 255, 255));
         btnsalir.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/cerrar_sesion.png"))); // NOI18N
-        btnsalir.setText("CERRAR  SESION");
+        btnsalir.setText("CERRAR SESIÓN");
         btnsalir.setBorder(javax.swing.BorderFactory.createMatteBorder(0, 1, 0, 1, new java.awt.Color(0, 0, 0)));
         btnsalir.setBorderPainted(false);
         btnsalir.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
@@ -331,7 +331,7 @@ public class Ventana_Tutorias_Finalizadas extends javax.swing.JFrame {
         Home3.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         Home3.setForeground(new java.awt.Color(255, 255, 255));
         Home3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/Mis_Tutoria.png"))); // NOI18N
-        Home3.setText("    MIS TUTORIAS");
+        Home3.setText("    MIS TUTORÍAS");
         Home3.setBorderPainted(false);
         Home3.setFocusPainted(false);
         Home3.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);

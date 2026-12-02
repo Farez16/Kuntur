@@ -93,7 +93,7 @@
             <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
               <Image iconType="3" name="/Imagenes/cerrar_sesion.png"/>
             </Property>
-            <Property name="text" type="java.lang.String" value="CERRAR  SESION"/>
+            <Property name="text" type="java.lang.String" value="CERRAR SESI&#xd3;N"/>
             <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
               <Border info="org.netbeans.modules.form.compat2.border.MatteColorBorderInfo">
                 <MatteColorBorder bottom="0" left="1" right="1" top="0"/>
@@ -332,7 +332,7 @@
                 <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                   <Color blue="0" green="0" red="0" type="rgb"/>
                 </Property>
-                <Property name="text" type="java.lang.String" value="SELECCIONE UNA FILA PARA VER SU CALIFICACION Y OBSERVACION CORRESPONDIENTE."/>
+                <Property name="text" type="java.lang.String" value="SELECCIONE UNA FILA PARA VER SU CALIFICACI&#xd3;N Y OBSERVACI&#xd3;N CORRESPONDIENTE."/>
               </Properties>
               <Constraints>
                 <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">

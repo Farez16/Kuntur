@@ -133,7 +133,7 @@ public class Ventana_Actualizar_Estudiantes extends javax.swing.JFrame {
         jBSalir.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
         jBSalir.setForeground(new java.awt.Color(255, 255, 255));
         jBSalir.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/cerrar_sesion.png"))); // NOI18N
-        jBSalir.setText("Cerrar Sesion");
+        jBSalir.setText("Cerrar Sesión");
         jBSalir.setBorder(null);
         jBSalir.setContentAreaFilled(false);
         jBSalir.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
@@ -202,7 +202,7 @@ public class Ventana_Actualizar_Estudiantes extends javax.swing.JFrame {
         });
 
         jlCedula.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jlCedula.setText("Cedula:");
+        jlCedula.setText("Cédula:");
 
         jlpNnombre.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jlpNnombre.setText("Primer Nombre:");
@@ -239,7 +239,7 @@ public class Ventana_Actualizar_Estudiantes extends javax.swing.JFrame {
         jlSexo.setText("Sexo:");
 
         jlCedula4.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jlCedula4.setText("Telefono:");
+        jlCedula4.setText("Teléfono:");
 
         txttelefono.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         txttelefono.setBorder(javax.swing.BorderFactory.createMatteBorder(0, 0, 1, 0, new java.awt.Color(0, 0, 0)));
@@ -522,7 +522,7 @@ public class Ventana_Actualizar_Estudiantes extends javax.swing.JFrame {
         jBestadisticas.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
         jBestadisticas.setForeground(new java.awt.Color(255, 255, 255));
         jBestadisticas.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/tendencia (1).png"))); // NOI18N
-        jBestadisticas.setText("     ESTADISTICAS");
+        jBestadisticas.setText("     ESTADÍSTICAS");
         jBestadisticas.setBorder(null);
         jBestadisticas.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jBestadisticas.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
@@ -612,7 +612,7 @@ public class Ventana_Actualizar_Estudiantes extends javax.swing.JFrame {
         TutoriaCRUD ctrl = new TutoriaCRUD();
         int elim = ctrl.buscarTutoriaPorNombreEstudiante(nomEstu);
         if (elim == 1) {
-            JOptionPane.showMessageDialog(null, "Error al actualizar estudiante ya que tiene tutorias agendadas.", "Error", JOptionPane.INFORMATION_MESSAGE);
+            JOptionPane.showMessageDialog(null, "No se puede actualizar el estudiante porque tiene tutorías agendadas.", "Error", JOptionPane.INFORMATION_MESSAGE);
         } else {
             if (validacion.ValidarEstudiante(estudianteActualizado) == 0) {
                 if (controlador.actualizarEstudiante(estudianteActualizado) == 1) {
@@ -680,7 +680,7 @@ public class Ventana_Actualizar_Estudiantes extends javax.swing.JFrame {
 
             JOptionPane.showMessageDialog(null, "Ingrese los datos para actualizar al Estudiante.", "Mensaje", JOptionPane.INFORMATION_MESSAGE);
         } else {
-            JOptionPane.showMessageDialog(null, "Estudiante  no encontrado", "Error", JOptionPane.INFORMATION_MESSAGE);
+            JOptionPane.showMessageDialog(null, "Estudiante no encontrado", "Error", JOptionPane.INFORMATION_MESSAGE);
         }
 
     }//GEN-LAST:event_btnbuscarActionPerformed

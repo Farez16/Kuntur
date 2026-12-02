@@ -82,7 +82,7 @@ public class Ventana_CRUD_Asignaciones extends javax.swing.JFrame {
         jBEliminar.setFont(new java.awt.Font("Segoe UI", 1, 22)); // NOI18N
         jBEliminar.setForeground(new java.awt.Color(255, 255, 255));
         jBEliminar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/persona5.gif"))); // NOI18N
-        jBEliminar.setText("   Eliminar Asignacion    ");
+        jBEliminar.setText("   Eliminar Asignación    ");
         jBEliminar.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
         jBEliminar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -94,7 +94,7 @@ public class Ventana_CRUD_Asignaciones extends javax.swing.JFrame {
         jBModificar_Tutor.setFont(new java.awt.Font("Segoe UI", 1, 22)); // NOI18N
         jBModificar_Tutor.setForeground(new java.awt.Color(255, 255, 255));
         jBModificar_Tutor.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/persona1.gif"))); // NOI18N
-        jBModificar_Tutor.setText("  Modificar Asignacion  ");
+        jBModificar_Tutor.setText("  Modificar Asignación  ");
         jBModificar_Tutor.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
         jBModificar_Tutor.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -106,7 +106,7 @@ public class Ventana_CRUD_Asignaciones extends javax.swing.JFrame {
         jBAGREGAR1.setFont(new java.awt.Font("Segoe UI", 1, 22)); // NOI18N
         jBAGREGAR1.setForeground(new java.awt.Color(255, 255, 255));
         jBAGREGAR1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/persona3.gif"))); // NOI18N
-        jBAGREGAR1.setText("    Agregar Asignacion   ");
+        jBAGREGAR1.setText("    Agregar Asignación   ");
         jBAGREGAR1.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
         jBAGREGAR1.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -147,7 +147,7 @@ public class Ventana_CRUD_Asignaciones extends javax.swing.JFrame {
 
         jLTUTORES.setFont(new java.awt.Font("Segoe UI", 1, 32)); // NOI18N
         jLTUTORES.setForeground(new java.awt.Color(255, 255, 255));
-        jLTUTORES.setText("Gestion de Asignaciones");
+        jLTUTORES.setText("Gestión de Asignaciones");
         jP1erFondo1.add(jLTUTORES, new org.netbeans.lib.awtextra.AbsoluteConstraints(450, 30, -1, -1));
 
         jLBienvenida1.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
@@ -160,7 +160,7 @@ public class Ventana_CRUD_Asignaciones extends javax.swing.JFrame {
         jBSalir.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
         jBSalir.setForeground(new java.awt.Color(255, 255, 255));
         jBSalir.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/cerrar_sesion.png"))); // NOI18N
-        jBSalir.setText("Cerrar Sesion");
+        jBSalir.setText("Cerrar Sesión");
         jBSalir.setBorder(null);
         jBSalir.setContentAreaFilled(false);
         jBSalir.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
@@ -274,7 +274,7 @@ public class Ventana_CRUD_Asignaciones extends javax.swing.JFrame {
         jBestadisticas.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
         jBestadisticas.setForeground(new java.awt.Color(255, 255, 255));
         jBestadisticas.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/tendencia (1).png"))); // NOI18N
-        jBestadisticas.setText("     ESTADISTICAS");
+        jBestadisticas.setText("     ESTADÍSTICAS");
         jBestadisticas.setBorder(null);
         jBestadisticas.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jBestadisticas.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);

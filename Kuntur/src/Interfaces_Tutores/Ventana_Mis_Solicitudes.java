@@ -196,7 +196,7 @@ public class Ventana_Mis_Solicitudes extends javax.swing.JFrame {
         btnrechazar.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
         btnrechazar.setForeground(new java.awt.Color(255, 255, 255));
         btnrechazar.setText("RECHAZAR");
-        btnrechazar.setToolTipText("LLene el campo de descripcion");
+        btnrechazar.setToolTipText("Llene el campo de descripción");
         btnrechazar.setBorderPainted(false);
         btnrechazar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -206,7 +206,7 @@ public class Ventana_Mis_Solicitudes extends javax.swing.JFrame {
         panelblanco.add(btnrechazar, new org.netbeans.lib.awtextra.AbsoluteConstraints(560, 310, 120, 40));
 
         jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
-        jLabel2.setText("Seleccione una fila para aceptar o rechazar una tutoria");
+        jLabel2.setText("Seleccione una fila para aceptar o rechazar una tutoría");
         panelblanco.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 270, -1, -1));
 
         btnRegresar.setBackground(new java.awt.Color(0, 102, 153));
@@ -242,7 +242,7 @@ public class Ventana_Mis_Solicitudes extends javax.swing.JFrame {
         btnsalir.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         btnsalir.setForeground(new java.awt.Color(255, 255, 255));
         btnsalir.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/cerrar_sesion.png"))); // NOI18N
-        btnsalir.setText(" CERRAR  SESION");
+        btnsalir.setText(" CERRAR SESIÓN");
         btnsalir.setBorder(javax.swing.BorderFactory.createMatteBorder(0, 1, 0, 1, new java.awt.Color(0, 0, 0)));
         btnsalir.setBorderPainted(false);
         btnsalir.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
@@ -269,7 +269,7 @@ public class Ventana_Mis_Solicitudes extends javax.swing.JFrame {
 
         jlFormulario.setFont(new java.awt.Font("Segoe UI", 1, 32)); // NOI18N
         jlFormulario.setForeground(new java.awt.Color(255, 255, 255));
-        jlFormulario.setText("Solicitudes de Tutorias");
+        jlFormulario.setText("Solicitudes de Tutorías");
         fondoazul.add(jlFormulario, new org.netbeans.lib.awtextra.AbsoluteConstraints(480, 30, -1, -1));
 
         jLabel6.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/LogoKUn60x60.png"))); // NOI18N

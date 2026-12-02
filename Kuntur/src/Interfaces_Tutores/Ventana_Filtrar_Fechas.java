@@ -43,7 +43,7 @@ public class Ventana_Filtrar_Fechas extends javax.swing.JFrame {
     public Ventana_Filtrar_Fechas() {
         initComponents();
         this.setSize(new Dimension(450, 300));
-        this.setTitle("Historial de Ventas");
+        this.setTitle("Filtrar por fechas");
         this.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         this.setLocationRelativeTo(null);
         this.setResizable(false);

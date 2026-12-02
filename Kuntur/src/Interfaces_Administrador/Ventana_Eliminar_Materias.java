@@ -88,7 +88,7 @@ public class Ventana_Eliminar_Materias extends javax.swing.JFrame {
         jBSalir3.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
         jBSalir3.setForeground(new java.awt.Color(255, 255, 255));
         jBSalir3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/cerrar_sesion.png"))); // NOI18N
-        jBSalir3.setText("Cerrar Sesion");
+        jBSalir3.setText("Cerrar Sesión");
         jBSalir3.setBorder(null);
         jBSalir3.setContentAreaFilled(false);
         jBSalir3.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
@@ -162,7 +162,7 @@ public class Ventana_Eliminar_Materias extends javax.swing.JFrame {
         });
 
         Nombre.setFont(new java.awt.Font("SansSerif", 1, 14)); // NOI18N
-        Nombre.setText("Codigo Materia:");
+        Nombre.setText("Código Materia:");
 
         JCniveleducativo.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -322,7 +322,7 @@ public class Ventana_Eliminar_Materias extends javax.swing.JFrame {
         jBestadisticas.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
         jBestadisticas.setForeground(new java.awt.Color(255, 255, 255));
         jBestadisticas.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/tendencia (1).png"))); // NOI18N
-        jBestadisticas.setText("     ESTADISTICAS");
+        jBestadisticas.setText("     ESTADÍSTICAS");
         jBestadisticas.setBorder(null);
         jBestadisticas.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jBestadisticas.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);

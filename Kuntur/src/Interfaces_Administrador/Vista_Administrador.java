@@ -164,7 +164,7 @@ public class Vista_Administrador extends javax.swing.JFrame {
         jBSalir1.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
         jBSalir1.setForeground(new java.awt.Color(255, 255, 255));
         jBSalir1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/cerrar_sesion.png"))); // NOI18N
-        jBSalir1.setText("Cerrar Sesion");
+        jBSalir1.setText("Cerrar Sesión");
         jBSalir1.setBorder(null);
         jBSalir1.setBorderPainted(false);
         jBSalir1.setContentAreaFilled(false);
@@ -188,7 +188,7 @@ public class Vista_Administrador extends javax.swing.JFrame {
         jBestadisticas1.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
         jBestadisticas1.setForeground(new java.awt.Color(255, 255, 255));
         jBestadisticas1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/tendencia (1).png"))); // NOI18N
-        jBestadisticas1.setText("     ESTADISTICAS");
+        jBestadisticas1.setText("     ESTADÍSTICAS");
         jBestadisticas1.setBorder(null);
         jBestadisticas1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jBestadisticas1.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);

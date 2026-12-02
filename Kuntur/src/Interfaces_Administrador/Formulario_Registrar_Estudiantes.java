@@ -157,7 +157,7 @@ public class Formulario_Registrar_Estudiantes extends javax.swing.JFrame {
         });
 
         jlCedula.setFont(new java.awt.Font("SansSerif", 1, 14)); // NOI18N
-        jlCedula.setText("Cedula:");
+        jlCedula.setText("Cédula:");
 
         jlpNnombre.setFont(new java.awt.Font("SansSerif", 1, 14)); // NOI18N
         jlpNnombre.setText("Primer Nombre:");
@@ -196,7 +196,7 @@ public class Formulario_Registrar_Estudiantes extends javax.swing.JFrame {
         jlSexo.setText("Sexo:");
 
         jlCedula4.setFont(new java.awt.Font("SansSerif", 1, 14)); // NOI18N
-        jlCedula4.setText("Telefono:");
+        jlCedula4.setText("Teléfono:");
 
         txttelefono.setBorder(javax.swing.BorderFactory.createMatteBorder(0, 0, 1, 0, new java.awt.Color(0, 0, 0)));
         txttelefono.setCursor(new java.awt.Cursor(java.awt.Cursor.TEXT_CURSOR));
@@ -549,7 +549,7 @@ public class Formulario_Registrar_Estudiantes extends javax.swing.JFrame {
         jBestadisticas.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
         jBestadisticas.setForeground(new java.awt.Color(255, 255, 255));
         jBestadisticas.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/tendencia (1).png"))); // NOI18N
-        jBestadisticas.setText("     ESTADISTICAS");
+        jBestadisticas.setText("     ESTADÍSTICAS");
         jBestadisticas.setBorder(null);
         jBestadisticas.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jBestadisticas.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);

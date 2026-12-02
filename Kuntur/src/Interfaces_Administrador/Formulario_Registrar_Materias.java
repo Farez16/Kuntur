@@ -109,7 +109,7 @@ public class Formulario_Registrar_Materias extends javax.swing.JFrame {
         jBSalir1.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
         jBSalir1.setForeground(new java.awt.Color(255, 255, 255));
         jBSalir1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/cerrar_sesion.png"))); // NOI18N
-        jBSalir1.setText("Cerrar Sesion");
+        jBSalir1.setText("Cerrar Sesión");
         jBSalir1.setBorder(null);
         jBSalir1.setBorderPainted(false);
         jBSalir1.setContentAreaFilled(false);
@@ -178,7 +178,7 @@ public class Formulario_Registrar_Materias extends javax.swing.JFrame {
         });
 
         Nombre.setFont(new java.awt.Font("SansSerif", 1, 14)); // NOI18N
-        Nombre.setText("Codigo Materia:");
+        Nombre.setText("Código Materia:");
 
         txtNombreMateria.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
         txtNombreMateria.setBorder(javax.swing.BorderFactory.createMatteBorder(0, 0, 1, 0, new java.awt.Color(0, 0, 0)));
@@ -335,7 +335,7 @@ public class Formulario_Registrar_Materias extends javax.swing.JFrame {
         jBestadisticas1.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
         jBestadisticas1.setForeground(new java.awt.Color(255, 255, 255));
         jBestadisticas1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/tendencia (1).png"))); // NOI18N
-        jBestadisticas1.setText("     ESTADISTICAS");
+        jBestadisticas1.setText("     ESTADÍSTICAS");
         jBestadisticas1.setBorder(null);
         jBestadisticas1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jBestadisticas1.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
@@ -396,19 +396,19 @@ public class Formulario_Registrar_Materias extends javax.swing.JFrame {
 
             switch (numError) {
                 case 1:
-                JOptionPane.showMessageDialog(null, "Codigo invalido reinicie", "Error", JOptionPane.ERROR_MESSAGE);
+                JOptionPane.showMessageDialog(null, "Código inválido, reinicie.", "Error", JOptionPane.ERROR_MESSAGE);
                 break;
                 case 2:
-                JOptionPane.showMessageDialog(null, "Nombre invalido ingrese solo letras.", "Error", JOptionPane.ERROR_MESSAGE);
+                JOptionPane.showMessageDialog(null, "Nombre inválido. Ingrese solo letras.", "Error", JOptionPane.ERROR_MESSAGE);
                 break;
                 case 3:
-                JOptionPane.showMessageDialog(null, "Nivel Educativo invalido.", "Error", JOptionPane.ERROR_MESSAGE);
+                JOptionPane.showMessageDialog(null, "Nivel educativo inválido.", "Error", JOptionPane.ERROR_MESSAGE);
                 break;
                 case 0:
                 Materias materia = new Materias(codMat, nomMat, nivelEducativo);
                 MateriasCRUD materiasCRUD = new MateriasCRUD();
                 materiasCRUD.crearMateria(materia);
-                JOptionPane.showMessageDialog(null, "Materia guardada con exito.", "Correcto", JOptionPane.INFORMATION_MESSAGE);
+                JOptionPane.showMessageDialog(null, "Materia guardada con éxito.", "Correcto", JOptionPane.INFORMATION_MESSAGE);
                 txtCodigoMateria.setText("");
                 txtNombreMateria.setText("");
                 JCniveleducativo.setSelectedIndex(0);

@@ -132,7 +132,7 @@ public class Ventana_Registrar_Asignacion extends javax.swing.JFrame {
         });
 
         Nombre.setFont(new java.awt.Font("SansSerif", 1, 14)); // NOI18N
-        Nombre.setText("Codigo Asignacion:");
+        Nombre.setText("Código Asignación:");
 
         Nombre1.setFont(new java.awt.Font("SansSerif", 1, 14)); // NOI18N
         Nombre1.setText("Nombre Materia:");
@@ -224,7 +224,7 @@ public class Ventana_Registrar_Asignacion extends javax.swing.JFrame {
         jBSalir.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
         jBSalir.setForeground(new java.awt.Color(255, 255, 255));
         jBSalir.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/cerrar_sesion.png"))); // NOI18N
-        jBSalir.setText("Cerrar Sesion");
+        jBSalir.setText("Cerrar Sesión");
         jBSalir.setBorder(null);
         jBSalir.setContentAreaFilled(false);
         jBSalir.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
@@ -336,7 +336,7 @@ public class Ventana_Registrar_Asignacion extends javax.swing.JFrame {
         jBestadisticas.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
         jBestadisticas.setForeground(new java.awt.Color(255, 255, 255));
         jBestadisticas.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/tendencia (1).png"))); // NOI18N
-        jBestadisticas.setText("     ESTADISTICAS");
+        jBestadisticas.setText("     ESTADÍSTICAS");
         jBestadisticas.setBorder(null);
         jBestadisticas.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jBestadisticas.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);

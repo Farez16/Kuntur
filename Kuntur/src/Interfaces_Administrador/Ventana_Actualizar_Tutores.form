@@ -214,7 +214,7 @@
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                   <Font name="Segoe UI" size="14" style="1"/>
                 </Property>
-                <Property name="text" type="java.lang.String" value="CEDULA:"/>
+                <Property name="text" type="java.lang.String" value="C&#xc9;DULA:"/>
               </Properties>
             </Component>
             <Component class="javax.swing.JLabel" name="jlpNnombre">
@@ -468,7 +468,7 @@
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                   <Font name="Segoe UI" size="14" style="1"/>
                 </Property>
-                <Property name="text" type="java.lang.String" value="TELEFONO:"/>
+                <Property name="text" type="java.lang.String" value="TEL&#xc9;FONO:"/>
               </Properties>
             </Component>
             <Component class="javax.swing.JTextField" name="txtTelefono">
@@ -517,7 +517,7 @@
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                   <Font name="Segoe UI" size="14" style="1"/>
                 </Property>
-                <Property name="text" type="java.lang.String" value="INSTITUCION:"/>
+                <Property name="text" type="java.lang.String" value="INSTITUCI&#xd3;N:"/>
               </Properties>
             </Component>
             <Component class="javax.swing.JTextField" name="txtInstitucion">
@@ -623,7 +623,7 @@
             <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
               <Image iconType="3" name="/Imagenes/cerrar_sesion.png"/>
             </Property>
-            <Property name="text" type="java.lang.String" value="Cerrar Sesion"/>
+            <Property name="text" type="java.lang.String" value="Cerrar Sesi&#xf3;n"/>
             <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
               <Border info="null"/>
             </Property>
@@ -836,7 +836,7 @@
             <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
               <Image iconType="3" name="/Imagenes/tendencia (1).png"/>
             </Property>
-            <Property name="text" type="java.lang.String" value="     ESTADISTICAS"/>
+            <Property name="text" type="java.lang.String" value="     ESTAD&#xcd;STICAS"/>
             <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
               <Border info="null"/>
             </Property>

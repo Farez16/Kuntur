@@ -101,7 +101,7 @@ public class Ventana_Actualizar_Administrador extends javax.swing.JFrame {
         jBSalir.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
         jBSalir.setForeground(new java.awt.Color(255, 255, 255));
         jBSalir.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/cerrar_sesion.png"))); // NOI18N
-        jBSalir.setText("Cerrar Sesion");
+        jBSalir.setText("Cerrar Sesión");
         jBSalir.setBorder(null);
         jBSalir.setContentAreaFilled(false);
         jBSalir.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
@@ -134,7 +134,7 @@ public class Ventana_Actualizar_Administrador extends javax.swing.JFrame {
         jPanel2.setPreferredSize(new java.awt.Dimension(850, 480));
 
         jlCedula1.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jlCedula1.setText("Cedula:");
+        jlCedula1.setText("Cédula:");
 
         txtcedula.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         txtcedula.setBorder(javax.swing.BorderFactory.createMatteBorder(0, 0, 1, 0, new java.awt.Color(0, 0, 0)));
@@ -233,7 +233,7 @@ public class Ventana_Actualizar_Administrador extends javax.swing.JFrame {
         });
 
         jlTelefono1.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jlTelefono1.setText("Telefono: ");
+        jlTelefono1.setText("Teléfono: ");
 
         listaProvincia.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         listaProvincia.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "-Seleccione", "Azuay", "Bolívar", "Cañar", "Carchi", "Chimborazo", "Cotopaxi", "El Oro", "Esmeraldas", "Galápagos", "Guayas", "Imbabura", "Loja", "Los Ríos", "Manabí", "Morona Santiago", "Napo", "Orellana", "Pastaza", "Pichincha", "Santa Elena", "Santo Domingo de los Tsáchilas", "Sucumbíos", "Tungurahua", "Zamora Chinchipe" }));
@@ -503,7 +503,7 @@ public class Ventana_Actualizar_Administrador extends javax.swing.JFrame {
         jBestadisticas.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
         jBestadisticas.setForeground(new java.awt.Color(255, 255, 255));
         jBestadisticas.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/tendencia (1).png"))); // NOI18N
-        jBestadisticas.setText("     ESTADISTICAS");
+        jBestadisticas.setText("     ESTADÍSTICAS");
         jBestadisticas.setBorder(null);
         jBestadisticas.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jBestadisticas.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);

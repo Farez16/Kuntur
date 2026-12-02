@@ -80,7 +80,7 @@ public class Ventana_CRUD_Estudiantes extends javax.swing.JFrame {
         jBSalir.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
         jBSalir.setForeground(new java.awt.Color(255, 255, 255));
         jBSalir.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/cerrar_sesion.png"))); // NOI18N
-        jBSalir.setText("Cerrar Sesion");
+        jBSalir.setText("Cerrar Sesión");
         jBSalir.setBorder(null);
         jBSalir.setContentAreaFilled(false);
         jBSalir.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
@@ -215,7 +215,7 @@ public class Ventana_CRUD_Estudiantes extends javax.swing.JFrame {
 
         jLTUTORES.setFont(new java.awt.Font("Segoe UI", 1, 32)); // NOI18N
         jLTUTORES.setForeground(new java.awt.Color(255, 255, 255));
-        jLTUTORES.setText("Gestion de Estudiantes");
+        jLTUTORES.setText("Gestión de Estudiantes");
         jP1erFondo.add(jLTUTORES, new org.netbeans.lib.awtextra.AbsoluteConstraints(450, 30, -1, -1));
 
         jBinicio.setBackground(new java.awt.Color(0, 153, 153));
@@ -297,7 +297,7 @@ public class Ventana_CRUD_Estudiantes extends javax.swing.JFrame {
         jBestadisticas.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
         jBestadisticas.setForeground(new java.awt.Color(255, 255, 255));
         jBestadisticas.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/tendencia (1).png"))); // NOI18N
-        jBestadisticas.setText("     ESTADISTICAS");
+        jBestadisticas.setText("     ESTADÍSTICAS");
         jBestadisticas.setBorder(null);
         jBestadisticas.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jBestadisticas.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);

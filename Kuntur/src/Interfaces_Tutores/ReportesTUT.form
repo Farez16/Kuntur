@@ -23,7 +23,7 @@
       <SubComponents>
         <Menu class="javax.swing.JMenu" name="jMenu3">
           <Properties>
-            <Property name="text" type="java.lang.String" value="REPORTES DE TUTORIAS"/>
+            <Property name="text" type="java.lang.String" value="REPORTES DE TUTOR&#xcd;AS"/>
             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
               <Font name="Segoe UI" size="18" style="1"/>
             </Property>
@@ -37,7 +37,7 @@
           <SubComponents>
             <MenuItem class="javax.swing.JMenuItem" name="jMRepAcept">
               <Properties>
-                <Property name="text" type="java.lang.String" value="TUTORIAS ACEPTADAS"/>
+                <Property name="text" type="java.lang.String" value="TUTOR&#xcd;AS ACEPTADAS"/>
                 <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                   <Dimension value="[183, 50]"/>
                 </Property>
@@ -48,7 +48,7 @@
             </MenuItem>
             <MenuItem class="javax.swing.JMenuItem" name="jMRepPendi">
               <Properties>
-                <Property name="text" type="java.lang.String" value="TUTORIAS PENDIENTES"/>
+                <Property name="text" type="java.lang.String" value="TUTOR&#xcd;AS PENDIENTES"/>
                 <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                   <Dimension value="[183, 50]"/>
                 </Property>
@@ -59,7 +59,7 @@
             </MenuItem>
             <MenuItem class="javax.swing.JMenuItem" name="jMRepRechaz">
               <Properties>
-                <Property name="text" type="java.lang.String" value="TUTORIAS RECHAZADAS"/>
+                <Property name="text" type="java.lang.String" value="TUTOR&#xcd;AS RECHAZADAS"/>
                 <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                   <Dimension value="[183, 50]"/>
                 </Property>
@@ -70,7 +70,7 @@
             </MenuItem>
             <MenuItem class="javax.swing.JMenuItem" name="jMRepFinaliza">
               <Properties>
-                <Property name="text" type="java.lang.String" value="TUTORIAS FINALIZADAS"/>
+                <Property name="text" type="java.lang.String" value="TUTOR&#xcd;AS FINALIZADAS"/>
                 <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                   <Dimension value="[183, 50]"/>
                 </Property>

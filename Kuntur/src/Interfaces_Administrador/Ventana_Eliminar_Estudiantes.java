@@ -130,7 +130,7 @@ public class Ventana_Eliminar_Estudiantes extends javax.swing.JFrame {
         jBSalir3.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
         jBSalir3.setForeground(new java.awt.Color(255, 255, 255));
         jBSalir3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/cerrar_sesion.png"))); // NOI18N
-        jBSalir3.setText("Cerrar Sesion");
+        jBSalir3.setText("Cerrar Sesión");
         jBSalir3.setBorder(null);
         jBSalir3.setContentAreaFilled(false);
         jBSalir3.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
@@ -199,7 +199,7 @@ public class Ventana_Eliminar_Estudiantes extends javax.swing.JFrame {
         });
 
         jlCedula.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jlCedula.setText("Cedula:");
+        jlCedula.setText("Cédula:");
 
         jlpNnombre.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jlpNnombre.setText("Primer Nombre:");
@@ -236,7 +236,7 @@ public class Ventana_Eliminar_Estudiantes extends javax.swing.JFrame {
         jlSexo.setText("Sexo:");
 
         jlCedula4.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jlCedula4.setText("Telefono:");
+        jlCedula4.setText("Teléfono:");
 
         txtTelefono.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         txtTelefono.setBorder(javax.swing.BorderFactory.createMatteBorder(0, 0, 1, 0, new java.awt.Color(0, 0, 0)));
@@ -511,7 +511,7 @@ public class Ventana_Eliminar_Estudiantes extends javax.swing.JFrame {
         jBestadisticas.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
         jBestadisticas.setForeground(new java.awt.Color(255, 255, 255));
         jBestadisticas.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/tendencia (1).png"))); // NOI18N
-        jBestadisticas.setText("     ESTADISTICAS");
+        jBestadisticas.setText("     ESTADÍSTICAS");
         jBestadisticas.setBorder(null);
         jBestadisticas.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jBestadisticas.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
@@ -603,7 +603,7 @@ public class Ventana_Eliminar_Estudiantes extends javax.swing.JFrame {
         TutoriaCRUD ctrl = new TutoriaCRUD();
         int elim = ctrl.buscarTutoriaPorNombreEstudiante(nomEstu);
         if (elim == 1) {
-            JOptionPane.showMessageDialog(null, "No se pudo eliminar el estudiante ya que tiene tutorias agendadas.", "Error", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(null, "No se pudo eliminar el estudiante porque tiene tutorías agendadas.", "Error", JOptionPane.ERROR_MESSAGE);
         } else {
             int confirmacion = JOptionPane.showConfirmDialog(null, "¿Está seguro de que desea eliminar este estudiante?", "Confirmar eliminación", JOptionPane.YES_NO_OPTION);
 

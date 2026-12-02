@@ -132,14 +132,14 @@ public class Ventana_Actualizar_Asignacion extends javax.swing.JFrame {
 
         jLabel4.setFont(new java.awt.Font("Segoe UI", 1, 32)); // NOI18N
         jLabel4.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel4.setText("Actualizar Asiganciónes");
+        jLabel4.setText("Actualizar Asignaciones");
         jP1erFondo.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(450, 30, -1, -1));
 
         jBSalir.setBackground(new java.awt.Color(0, 200, 200));
         jBSalir.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
         jBSalir.setForeground(new java.awt.Color(255, 255, 255));
         jBSalir.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/cerrar_sesion.png"))); // NOI18N
-        jBSalir.setText("Cerrar Sesion");
+        jBSalir.setText("Cerrar Sesión");
         jBSalir.setBorder(null);
         jBSalir.setContentAreaFilled(false);
         jBSalir.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
@@ -195,7 +195,7 @@ public class Ventana_Actualizar_Asignacion extends javax.swing.JFrame {
         });
 
         Nombre.setFont(new java.awt.Font("SansSerif", 1, 14)); // NOI18N
-        Nombre.setText("Codigo Asignacion:");
+        Nombre.setText("Código Asignación:");
 
         Nombre1.setFont(new java.awt.Font("SansSerif", 1, 14)); // NOI18N
         Nombre1.setText("Nombre Materia:");
@@ -361,7 +361,7 @@ public class Ventana_Actualizar_Asignacion extends javax.swing.JFrame {
         jBestadisticas.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
         jBestadisticas.setForeground(new java.awt.Color(255, 255, 255));
         jBestadisticas.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/tendencia (1).png"))); // NOI18N
-        jBestadisticas.setText("     ESTADISTICAS");
+        jBestadisticas.setText("     ESTADÍSTICAS");
         jBestadisticas.setBorder(null);
         jBestadisticas.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jBestadisticas.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
@@ -426,7 +426,7 @@ public class Ventana_Actualizar_Asignacion extends javax.swing.JFrame {
 
         String nomTut = selectedTutor.toString().trim();
         if (nomTut.isBlank()) {
-            JOptionPane.showMessageDialog(null, "Seleccione un tutor tutores, agregue uno.", "Error", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(null, "Seleccione un tutor o agregue uno.", "Error", JOptionPane.ERROR_MESSAGE);
             return;
         }
         if (nomTut.contains("(")) {
@@ -662,10 +662,10 @@ public class Ventana_Actualizar_Asignacion extends javax.swing.JFrame {
                 String nombreTutor = usuario.getCodigoTutor();  // Suponiendo que este campo contiene el nombre del tutor
                 seleccionarTutorPorNombre(nombreTutor); // Llamamos al método para seleccionar el tutor
             } else {
-                JOptionPane.showMessageDialog(null, "Cliente no encontrado.");
+                JOptionPane.showMessageDialog(null, "Asignación no encontrada.");
             }
         } catch (Exception e) {
-            JOptionPane.showMessageDialog(null, "Error al buscar el cliente: " + e.getMessage());
+            JOptionPane.showMessageDialog(null, "Error al buscar la asignación: " + e.getMessage());
             e.printStackTrace();
         } finally {
             base.close();

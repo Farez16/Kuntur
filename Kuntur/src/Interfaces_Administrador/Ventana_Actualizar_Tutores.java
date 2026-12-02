@@ -123,7 +123,7 @@ public class Ventana_Actualizar_Tutores extends javax.swing.JFrame {
         jPanel2.setPreferredSize(new java.awt.Dimension(850, 480));
 
         jlCedula.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jlCedula.setText("CEDULA:");
+        jlCedula.setText("CÉDULA:");
 
         jlpNnombre.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jlpNnombre.setText("PRIMER NOMBRE:");
@@ -236,7 +236,7 @@ public class Ventana_Actualizar_Tutores extends javax.swing.JFrame {
         });
 
         jlCedula4.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jlCedula4.setText("TELEFONO:");
+        jlCedula4.setText("TELÉFONO:");
 
         txtTelefono.setBackground(new java.awt.Color(240, 240, 240));
         txtTelefono.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
@@ -266,7 +266,7 @@ public class Ventana_Actualizar_Tutores extends javax.swing.JFrame {
         });
 
         jlProvincia2.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jlProvincia2.setText("INSTITUCION:");
+        jlProvincia2.setText("INSTITUCIÓN:");
 
         txtInstitucion.setBackground(new java.awt.Color(240, 240, 240));
         txtInstitucion.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
@@ -431,7 +431,7 @@ public class Ventana_Actualizar_Tutores extends javax.swing.JFrame {
         jBSalir18.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
         jBSalir18.setForeground(new java.awt.Color(255, 255, 255));
         jBSalir18.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/cerrar_sesion.png"))); // NOI18N
-        jBSalir18.setText("Cerrar Sesion");
+        jBSalir18.setText("Cerrar Sesión");
         jBSalir18.setBorder(null);
         jBSalir18.setContentAreaFilled(false);
         jBSalir18.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
@@ -538,7 +538,7 @@ public class Ventana_Actualizar_Tutores extends javax.swing.JFrame {
         jBestadisticas.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
         jBestadisticas.setForeground(new java.awt.Color(255, 255, 255));
         jBestadisticas.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/tendencia (1).png"))); // NOI18N
-        jBestadisticas.setText("     ESTADISTICAS");
+        jBestadisticas.setText("     ESTADÍSTICAS");
         jBestadisticas.setBorder(null);
         jBestadisticas.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jBestadisticas.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
@@ -680,7 +680,7 @@ public class Ventana_Actualizar_Tutores extends javax.swing.JFrame {
         int elim = ctrl.buscarTutoriaPorNombreTutor(nomTut);
 
         if (elim == 1) {
-            JOptionPane.showMessageDialog(null, "No se puede actualizar el tutor ya que tiene tutorias agendadas.", "Error", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(null, "No se puede actualizar el tutor porque tiene tutorías agendadas.", "Error", JOptionPane.ERROR_MESSAGE);
         } else {
             if (validacion.ValidarTutor(tutorActualizado) == 0) {
                 int resultado = controlador.actualizarTutor(tutorActualizado);

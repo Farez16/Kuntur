@@ -194,7 +194,7 @@ public class Ventana_Cambiar_Contraseña_Estudiantes extends javax.swing.JFrame 
         btnsalir.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         btnsalir.setForeground(new java.awt.Color(255, 255, 255));
         btnsalir.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/cerrar_sesion.png"))); // NOI18N
-        btnsalir.setText(" CERRAR  SESION");
+        btnsalir.setText(" CERRAR SESIÓN");
         btnsalir.setBorder(javax.swing.BorderFactory.createMatteBorder(0, 1, 0, 1, new java.awt.Color(0, 0, 0)));
         btnsalir.setBorderPainted(false);
         btnsalir.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
@@ -284,7 +284,7 @@ public class Ventana_Cambiar_Contraseña_Estudiantes extends javax.swing.JFrame 
         Home3.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         Home3.setForeground(new java.awt.Color(255, 255, 255));
         Home3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/Mis_Tutoria.png"))); // NOI18N
-        Home3.setText("    MIS TUTORIAS");
+        Home3.setText("    MIS TUTORÍAS");
         Home3.setBorderPainted(false);
         Home3.setFocusPainted(false);
         Home3.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);

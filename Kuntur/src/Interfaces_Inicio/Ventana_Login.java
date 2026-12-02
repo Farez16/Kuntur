@@ -97,7 +97,7 @@ public class Ventana_Login extends javax.swing.JFrame {
 
         jLabel1.setBackground(new java.awt.Color(0, 0, 0));
         jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 30)); // NOI18N
-        jLabel1.setText("Inicio de Sesion");
+        jLabel1.setText("Inicio de Sesión");
         jPanel1.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 70, 230, 30));
 
         jLUsuario.setBackground(new java.awt.Color(0, 171, 151));

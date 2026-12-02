@@ -230,7 +230,7 @@ public class Ventana_Perfil_Tutores extends javax.swing.JFrame {
         panelblanco.add(txttelefono, new org.netbeans.lib.awtextra.AbsoluteConstraints(620, 140, 170, 20));
 
         lbltelefono.setFont(new java.awt.Font("SansSerif", 1, 14)); // NOI18N
-        lbltelefono.setText("TELEFONO:");
+        lbltelefono.setText("TELÉFONO:");
         panelblanco.add(lbltelefono, new org.netbeans.lib.awtextra.AbsoluteConstraints(520, 140, -1, -1));
 
         lblsexo.setFont(new java.awt.Font("SansSerif", 1, 14)); // NOI18N
@@ -306,7 +306,7 @@ public class Ventana_Perfil_Tutores extends javax.swing.JFrame {
         panelblanco.add(lblniveleducativo, new org.netbeans.lib.awtextra.AbsoluteConstraints(470, 230, -1, -1));
 
         listaniveleducativo.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
-        listaniveleducativo.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "EDUCACION INCIAL", "BASICA", "BACHILLERATO", " " }));
+        listaniveleducativo.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "EDUCACION INICIAL", "BASICA", "BACHILLERATO", " " }));
         listaniveleducativo.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 listaniveleducativoActionPerformed(evt);
@@ -396,7 +396,7 @@ public class Ventana_Perfil_Tutores extends javax.swing.JFrame {
         btnsalir.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         btnsalir.setForeground(new java.awt.Color(255, 255, 255));
         btnsalir.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/cerrar_sesion.png"))); // NOI18N
-        btnsalir.setText(" CERRAR  SESION");
+        btnsalir.setText(" CERRAR SESIÓN");
         btnsalir.setBorder(javax.swing.BorderFactory.createMatteBorder(0, 1, 0, 1, new java.awt.Color(0, 0, 0)));
         btnsalir.setBorderPainted(false);
         btnsalir.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));

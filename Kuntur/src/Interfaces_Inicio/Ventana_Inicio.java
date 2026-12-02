@@ -96,7 +96,7 @@ public class Ventana_Inicio extends javax.swing.JFrame {
         btnregistrarse1.setBackground(new java.awt.Color(0, 153, 153));
         btnregistrarse1.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         btnregistrarse1.setForeground(new java.awt.Color(255, 255, 255));
-        btnregistrarse1.setText("Iniciar Sesion");
+        btnregistrarse1.setText("Iniciar Sesión");
         btnregistrarse1.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnregistrarse1ActionPerformed(evt);

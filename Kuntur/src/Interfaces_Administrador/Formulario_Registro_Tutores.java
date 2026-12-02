@@ -141,7 +141,7 @@ public class Formulario_Registro_Tutores extends javax.swing.JFrame {
         jBSalir.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
         jBSalir.setForeground(new java.awt.Color(255, 255, 255));
         jBSalir.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/cerrar_sesion.png"))); // NOI18N
-        jBSalir.setText("Cerrar Sesion");
+        jBSalir.setText("Cerrar Sesión");
         jBSalir.setBorder(null);
         jBSalir.setBorderPainted(false);
         jBSalir.setContentAreaFilled(false);
@@ -179,7 +179,7 @@ public class Formulario_Registro_Tutores extends javax.swing.JFrame {
         jPanel2.setPreferredSize(new java.awt.Dimension(850, 480));
 
         jlCedula.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jlCedula.setText("Cedula:");
+        jlCedula.setText("Cédula:");
 
         jlpNnombre.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jlpNnombre.setText("Primer Nombre:");
@@ -198,7 +198,7 @@ public class Formulario_Registro_Tutores extends javax.swing.JFrame {
 
         spinEdad.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         spinEdad.setModel(new javax.swing.SpinnerNumberModel(18, 18, 80, 1));
-        spinEdad.setToolTipText("Escoga su edad");
+        spinEdad.setToolTipText("Escoja su edad");
         spinEdad.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
 
         jlEdad.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
@@ -206,7 +206,7 @@ public class Formulario_Registro_Tutores extends javax.swing.JFrame {
 
         JCInstitucion.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         JCInstitucion.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Seleccione", "Universidad de Cuenca (UCUENCA)", "Universidad del Azuay (UDA)", "Universidad Politécnica Salesiana (UPS)", "Universidad Católica de Cuenca (UCACUE)", "Instituto Superior Universitario Tecnológico del Azuay (ISTA)", "Unidad Académica de Formación Técnica y Tecnológica Superior (CatoTEC)", "Instituto Superior Tecnológico INAN", "Instituto Tecnológico del Azuay", "Instituto de Tecnologías Sudamericano", "American College", "Instituto Superior Tecnológico Kevin – Cuenca (ITEK)", "Instituto Universitario San Isidro", "Instituto UISEK", "Instituto Tecnológico Alquimia", "Instituto Superior Tecnológico Tecniempresarial Wissen", "Instituto Superior Tecnológico de la Economía Social", "Popular y Solidaria" }));
-        JCInstitucion.setToolTipText("Seleccione su Institucion");
+        JCInstitucion.setToolTipText("Seleccione su institución");
         JCInstitucion.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         JCInstitucion.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -290,7 +290,7 @@ public class Formulario_Registro_Tutores extends javax.swing.JFrame {
         });
 
         jlCedula4.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jlCedula4.setText("Telefono:");
+        jlCedula4.setText("Teléfono:");
 
         txttelefono.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         txttelefono.setBorder(javax.swing.BorderFactory.createMatteBorder(0, 0, 1, 0, new java.awt.Color(0, 0, 0)));
@@ -320,7 +320,7 @@ public class Formulario_Registro_Tutores extends javax.swing.JFrame {
         });
 
         jlInstitucion.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jlInstitucion.setText("Institucion:");
+        jlInstitucion.setText("Institución:");
 
         listasexo.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         listasexo.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Seleccione", "Masculino", "Femenino" }));
@@ -554,7 +554,7 @@ public class Formulario_Registro_Tutores extends javax.swing.JFrame {
         jBestadisticas.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
         jBestadisticas.setForeground(new java.awt.Color(255, 255, 255));
         jBestadisticas.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/tendencia (1).png"))); // NOI18N
-        jBestadisticas.setText("     ESTADISTICAS");
+        jBestadisticas.setText("     ESTADÍSTICAS");
         jBestadisticas.setBorder(null);
         jBestadisticas.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jBestadisticas.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
@@ -681,7 +681,7 @@ public class Formulario_Registro_Tutores extends javax.swing.JFrame {
                 JOptionPane.showMessageDialog(null, "Error al crear el tutor. Error: " + obtenerMensajeError(resultadoValidacion));
             }
         } else {
-            JOptionPane.showMessageDialog(null, "El tutor ya existe o esta cedula ya esta registrada como administrador o estudiante", "Información", JOptionPane.INFORMATION_MESSAGE);
+            JOptionPane.showMessageDialog(null, "El tutor ya existe o esta cédula ya está registrada como administrador o estudiante", "Información", JOptionPane.INFORMATION_MESSAGE);
         }
     }//GEN-LAST:event_jbGuardarActionPerformed
 

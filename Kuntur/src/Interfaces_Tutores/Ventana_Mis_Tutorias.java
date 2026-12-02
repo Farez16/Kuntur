@@ -126,7 +126,7 @@ tablaTutorias.getColumnModel().getColumn(0).setPreferredWidth(0);
         panelblanco.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jLabel2.setText("Seleccione la Tutoria que a finalizado");
+        jLabel2.setText("Seleccione la tutoría que ha finalizado");
         panelblanco.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(320, 310, -1, -1));
 
         btnfinalizar.setBackground(new java.awt.Color(0, 102, 153));
@@ -205,14 +205,14 @@ tablaTutorias.getColumnModel().getColumn(0).setPreferredWidth(0);
 
         jlFormulario.setFont(new java.awt.Font("SansSerif", 1, 32)); // NOI18N
         jlFormulario.setForeground(new java.awt.Color(255, 255, 255));
-        jlFormulario.setText("MIS TUTORIAS");
+        jlFormulario.setText("MIS TUTORÍAS");
         fondoazul.add(jlFormulario, new org.netbeans.lib.awtextra.AbsoluteConstraints(550, 40, -1, -1));
 
         btnsalir.setBackground(new java.awt.Color(0, 102, 153));
         btnsalir.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         btnsalir.setForeground(new java.awt.Color(255, 255, 255));
         btnsalir.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/cerrar_sesion.png"))); // NOI18N
-        btnsalir.setText("CERRAR  SESION");
+        btnsalir.setText("CERRAR SESIÓN");
         btnsalir.setBorder(javax.swing.BorderFactory.createMatteBorder(0, 1, 0, 1, new java.awt.Color(0, 0, 0)));
         btnsalir.setBorderPainted(false);
         btnsalir.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));

@@ -53,12 +53,12 @@ public class ReportesTUT extends javax.swing.JFrame {
         jMenuBar1.setBackground(new java.awt.Color(0, 102, 153));
         jMenuBar1.setPreferredSize(new java.awt.Dimension(600, 52));
 
-        jMenu3.setText("REPORTES DE TUTORIAS");
+        jMenu3.setText("REPORTES DE TUTORÍAS");
         jMenu3.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         jMenu3.setMinimumSize(new java.awt.Dimension(300, 50));
         jMenu3.setPreferredSize(new java.awt.Dimension(320, 50));
 
-        jMRepAcept.setText("TUTORIAS ACEPTADAS");
+        jMRepAcept.setText("TUTORÍAS ACEPTADAS");
         jMRepAcept.setPreferredSize(new java.awt.Dimension(183, 50));
         jMRepAcept.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -67,7 +67,7 @@ public class ReportesTUT extends javax.swing.JFrame {
         });
         jMenu3.add(jMRepAcept);
 
-        jMRepPendi.setText("TUTORIAS PENDIENTES");
+        jMRepPendi.setText("TUTORÍAS PENDIENTES");
         jMRepPendi.setPreferredSize(new java.awt.Dimension(183, 50));
         jMRepPendi.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -76,7 +76,7 @@ public class ReportesTUT extends javax.swing.JFrame {
         });
         jMenu3.add(jMRepPendi);
 
-        jMRepRechaz.setText("TUTORIAS RECHAZADAS");
+        jMRepRechaz.setText("TUTORÍAS RECHAZADAS");
         jMRepRechaz.setPreferredSize(new java.awt.Dimension(183, 50));
         jMRepRechaz.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -85,7 +85,7 @@ public class ReportesTUT extends javax.swing.JFrame {
         });
         jMenu3.add(jMRepRechaz);
 
-        jMRepFinaliza.setText("TUTORIAS FINALIZADAS");
+        jMRepFinaliza.setText("TUTORÍAS FINALIZADAS");
         jMRepFinaliza.setPreferredSize(new java.awt.Dimension(183, 50));
         jMRepFinaliza.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {

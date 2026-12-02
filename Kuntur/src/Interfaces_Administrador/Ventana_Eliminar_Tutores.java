@@ -131,7 +131,7 @@ public class Ventana_Eliminar_Tutores extends javax.swing.JFrame {
         jBSalir3.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
         jBSalir3.setForeground(new java.awt.Color(255, 255, 255));
         jBSalir3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/cerrar_sesion.png"))); // NOI18N
-        jBSalir3.setText("Cerrar Sesion");
+        jBSalir3.setText("Cerrar Sesión");
         jBSalir3.setBorder(null);
         jBSalir3.setContentAreaFilled(false);
         jBSalir3.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
@@ -169,7 +169,7 @@ public class Ventana_Eliminar_Tutores extends javax.swing.JFrame {
         jPanel2.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jlCedula.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jlCedula.setText("Cedula:");
+        jlCedula.setText("Cédula:");
         jPanel2.add(jlCedula, new org.netbeans.lib.awtextra.AbsoluteConstraints(110, 78, -1, -1));
 
         jlpNnombre.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
@@ -279,7 +279,7 @@ public class Ventana_Eliminar_Tutores extends javax.swing.JFrame {
         jPanel2.add(txtCorreo, new org.netbeans.lib.awtextra.AbsoluteConstraints(540, 78, 170, -1));
 
         jlCedula4.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jlCedula4.setText("Telefono:");
+        jlCedula4.setText("Teléfono:");
         jPanel2.add(jlCedula4, new org.netbeans.lib.awtextra.AbsoluteConstraints(473, 160, -1, -1));
 
         txtTelefono.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
@@ -311,7 +311,7 @@ public class Ventana_Eliminar_Tutores extends javax.swing.JFrame {
         jPanel2.add(jBRegresar, new org.netbeans.lib.awtextra.AbsoluteConstraints(79, 413, 180, 40));
 
         jlProvincia2.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jlProvincia2.setText("Institucion:");
+        jlProvincia2.setText("Institución:");
         jPanel2.add(jlProvincia2, new org.netbeans.lib.awtextra.AbsoluteConstraints(464, 237, -1, -1));
 
         jBEliminar.setBackground(new java.awt.Color(0, 153, 153));
@@ -437,7 +437,7 @@ public class Ventana_Eliminar_Tutores extends javax.swing.JFrame {
         jBestadisticas.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
         jBestadisticas.setForeground(new java.awt.Color(255, 255, 255));
         jBestadisticas.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/tendencia (1).png"))); // NOI18N
-        jBestadisticas.setText("     ESTADISTICAS");
+        jBestadisticas.setText("     ESTADÍSTICAS");
         jBestadisticas.setBorder(null);
         jBestadisticas.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jBestadisticas.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
@@ -483,7 +483,7 @@ public class Ventana_Eliminar_Tutores extends javax.swing.JFrame {
         int elim = ctrl.buscarTutoriaPorNombreTutor(nomTut);
 
         if (elim == 1) {
-            JOptionPane.showMessageDialog(null, "No se pudo eliminar el tutor ya que tiene tutorias agendadas.", "Error", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(null, "No se pudo eliminar el tutor porque tiene tutorías agendadas.", "Error", JOptionPane.ERROR_MESSAGE);
         } else {
             int confirmacion = JOptionPane.showConfirmDialog(null, "¿Está seguro de que desea eliminar este tutor?", "Confirmar eliminación", JOptionPane.YES_NO_OPTION);
 

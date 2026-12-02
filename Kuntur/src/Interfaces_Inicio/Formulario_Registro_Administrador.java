@@ -108,7 +108,7 @@ public class Formulario_Registro_Administrador extends javax.swing.JFrame {
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));
 
         jlCedula.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jlCedula.setText("Cedula:");
+        jlCedula.setText("Cédula:");
 
         txtcedula.setBorder(javax.swing.BorderFactory.createMatteBorder(0, 0, 1, 0, new java.awt.Color(0, 0, 0)));
         txtcedula.addActionListener(new java.awt.event.ActionListener() {
@@ -193,7 +193,7 @@ public class Formulario_Registro_Administrador extends javax.swing.JFrame {
         });
 
         jlTelefono.setFont(new java.awt.Font("SansSerif", 1, 14)); // NOI18N
-        jlTelefono.setText("TELEFONO: ");
+        jlTelefono.setText("TELÉFONO: ");
 
         listaProvincia.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         listaProvincia.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "-Seleccione", "Azuay", "Bolívar", "Cañar", "Carchi", "Chimborazo", "Cotopaxi", "El Oro", "Esmeraldas", "Galápagos", "Guayas", "Imbabura", "Loja", "Los Ríos", "Manabí", "Morona Santiago", "Napo", "Orellana", "Pastaza", "Pichincha", "Santa Elena", "Santo Domingo de los Tsáchilas", "Sucumbíos", "Tungurahua", "Zamora Chinchipe" }));
@@ -224,7 +224,7 @@ public class Formulario_Registro_Administrador extends javax.swing.JFrame {
         });
 
         jlCodigoUnico.setFont(new java.awt.Font("SansSerif", 1, 14)); // NOI18N
-        jlCodigoUnico.setText("CODIGO UNICO: ");
+        jlCodigoUnico.setText("CÓDIGO ÚNICO: ");
 
         txtTelefono.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         txtTelefono.setBorder(javax.swing.BorderFactory.createMatteBorder(0, 0, 1, 0, new java.awt.Color(0, 0, 0)));

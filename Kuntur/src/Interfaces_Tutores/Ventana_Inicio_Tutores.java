@@ -141,7 +141,7 @@ public class Ventana_Inicio_Tutores extends javax.swing.JFrame {
 
         jLabel4.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         jLabel4.setForeground(new java.awt.Color(0, 0, 0));
-        jLabel4.setText("TUTORIAS CALIFICADAS");
+        jLabel4.setText("TUTORÍAS CALIFICADAS");
         panelblanco.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(496, 58, -1, -1));
 
         tutoCalificadas.setFont(new java.awt.Font("Segoe UI", 1, 50)); // NOI18N
@@ -152,12 +152,12 @@ public class Ventana_Inicio_Tutores extends javax.swing.JFrame {
 
         jLabel5.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         jLabel5.setForeground(new java.awt.Color(0, 0, 0));
-        jLabel5.setText("TUTORIAS ACEPTADAS");
+        jLabel5.setText("TUTORÍAS ACEPTADAS");
         panelblanco.add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(76, 249, 270, -1));
 
         jLabel7.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         jLabel7.setForeground(new java.awt.Color(0, 0, 0));
-        jLabel7.setText("TUTORIAS FINALIZADAS");
+        jLabel7.setText("TUTORÍAS FINALIZADAS");
         panelblanco.add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(492, 249, -1, -1));
 
         tutoFinalizadas.setFont(new java.awt.Font("Segoe UI", 1, 50)); // NOI18N
@@ -210,7 +210,7 @@ public class Ventana_Inicio_Tutores extends javax.swing.JFrame {
         btnsalir.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         btnsalir.setForeground(new java.awt.Color(255, 255, 255));
         btnsalir.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/cerrar_sesion.png"))); // NOI18N
-        btnsalir.setText("    CERRAR  SESION");
+        btnsalir.setText("    CERRAR SESIÓN");
         btnsalir.setBorder(javax.swing.BorderFactory.createMatteBorder(0, 1, 0, 1, new java.awt.Color(0, 0, 0)));
         btnsalir.setBorderPainted(false);
         btnsalir.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));

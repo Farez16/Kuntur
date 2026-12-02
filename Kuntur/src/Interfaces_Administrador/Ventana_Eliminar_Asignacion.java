@@ -128,7 +128,7 @@ public class Ventana_Eliminar_Asignacion extends javax.swing.JFrame {
         jBSalir3.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
         jBSalir3.setForeground(new java.awt.Color(255, 255, 255));
         jBSalir3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/cerrar_sesion.png"))); // NOI18N
-        jBSalir3.setText("Cerrar Sesion");
+        jBSalir3.setText("Cerrar Sesión");
         jBSalir3.setBorder(null);
         jBSalir3.setContentAreaFilled(false);
         jBSalir3.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
@@ -191,7 +191,7 @@ public class Ventana_Eliminar_Asignacion extends javax.swing.JFrame {
         });
 
         Nombre.setFont(new java.awt.Font("SansSerif", 1, 14)); // NOI18N
-        Nombre.setText("Codigo Asignacion:");
+        Nombre.setText("Código Asignación:");
 
         Nombre1.setFont(new java.awt.Font("SansSerif", 1, 14)); // NOI18N
         Nombre1.setText("Nombre Materia:");
@@ -289,7 +289,7 @@ public class Ventana_Eliminar_Asignacion extends javax.swing.JFrame {
 
         lblcontraseña.setFont(new java.awt.Font("SansSerif", 1, 32)); // NOI18N
         lblcontraseña.setForeground(new java.awt.Color(255, 255, 255));
-        lblcontraseña.setText("Eliminar Asignacion");
+        lblcontraseña.setText("Eliminar Asignación");
         jP1erFondo.add(lblcontraseña, new org.netbeans.lib.awtextra.AbsoluteConstraints(450, 30, -1, -1));
 
         jBinicio.setBackground(new java.awt.Color(0, 153, 153));
@@ -371,7 +371,7 @@ public class Ventana_Eliminar_Asignacion extends javax.swing.JFrame {
         jBestadisticas.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
         jBestadisticas.setForeground(new java.awt.Color(255, 255, 255));
         jBestadisticas.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/tendencia (1).png"))); // NOI18N
-        jBestadisticas.setText("     ESTADISTICAS");
+        jBestadisticas.setText("     ESTADÍSTICAS");
         jBestadisticas.setBorder(null);
         jBestadisticas.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jBestadisticas.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
@@ -415,12 +415,12 @@ public class Ventana_Eliminar_Asignacion extends javax.swing.JFrame {
         String codAsig = txtCodigoAsignacion.getText().trim();
         String nomMat = JCnombremateria.getSelectedItem().toString().trim();
         if (nomMat.isBlank()) {
-            JOptionPane.showMessageDialog(null, "Seleccione una nombre de la materia, agregue uno.", "Error", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(null, "Seleccione el nombre de la materia o agregue una.", "Error", JOptionPane.ERROR_MESSAGE);
             return;
         }
         String nomTut = JCtutor.getSelectedItem().toString().trim();
         if (nomTut.isBlank()) {
-            JOptionPane.showMessageDialog(null, "Seleccione un tutor tutores, agregue uno.", "Error", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(null, "Seleccione un tutor o agregue uno.", "Error", JOptionPane.ERROR_MESSAGE);
             return;
         }
         if (nomTut.contains("(")) {
@@ -432,10 +432,10 @@ public class Ventana_Eliminar_Asignacion extends javax.swing.JFrame {
         int eliminar = controlador.buscarTutoriaPorNombreTutorYNombreMateria(nomTut, nomMat);
 
         if (eliminar == 1) {
-            JOptionPane.showMessageDialog(null, "Esta asignacion tiene tutorias creadas no se puede eliminar.", "Error", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(null, "Esta asignación tiene tutorías creadas, no se puede eliminar.", "Error", JOptionPane.ERROR_MESSAGE);
         } else {
             ctrl.eliminarMateria(codAsig);
-            JOptionPane.showMessageDialog(null, "Asignacion Eliminada", "Exito", JOptionPane.INFORMATION_MESSAGE);
+            JOptionPane.showMessageDialog(null, "Asignación eliminada", "Exito", JOptionPane.INFORMATION_MESSAGE);
         }
     }//GEN-LAST:event_registrarActionPerformed
 
@@ -656,10 +656,10 @@ public class Ventana_Eliminar_Asignacion extends javax.swing.JFrame {
                 seleccionarTutorPorNombre(usuario.getCodigoTutor());
                 JCtutor.setEnabled(false); // Bloquear después de selección
             } else {
-                JOptionPane.showMessageDialog(null, "Cliente no encontrado.");
+                JOptionPane.showMessageDialog(null, "Asignación no encontrada.");
             }
         } catch (Exception e) {
-            JOptionPane.showMessageDialog(null, "Error al buscar el cliente: " + e.getMessage());
+            JOptionPane.showMessageDialog(null, "Error al buscar la asignación: " + e.getMessage());
             e.printStackTrace();
         } finally {
             base.close();
