@@ -28,3 +28,6 @@ Thumbs.db
 
 # Análisis local
 ANALISIS.md
+
+# JavaFX SDK (se descarga aparte, ver README)
+Librerias/openjfx-*/
