@@ -661,7 +661,7 @@
             <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
               <Image iconType="3" name="/Imagenes/Mis_Tutoria.png"/>
             </Property>
-            <Property name="text" type="java.lang.String" value="    MIS TUTOR&#xcd;AS"/>
+            <Property name="text" type="java.lang.String" value="   MIS TUTOR&#xcd;AS"/>
             <Property name="borderPainted" type="boolean" value="false"/>
             <Property name="focusPainted" type="boolean" value="false"/>
             <Property name="horizontalAlignment" type="int" value="2"/>

@@ -313,7 +313,7 @@ public class Ventana_Tutorias_Rechazadas extends javax.swing.JFrame {
         Home3.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         Home3.setForeground(new java.awt.Color(255, 255, 255));
         Home3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/Mis_Tutoria.png"))); // NOI18N
-        Home3.setText("    MIS TUTORÍAS");
+        Home3.setText("   MIS TUTORÍAS");
         Home3.setBorderPainted(false);
         Home3.setFocusPainted(false);
         Home3.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
