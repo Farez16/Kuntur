@@ -2,8 +2,7 @@
 
 Aplicación de escritorio en Java para organizar tutorías entre estudiantes y tutores, con un administrador que gestiona materias, asignaciones, estadísticas y reportes. Proyecto académico en equipo, segundo ciclo, Instituto Superior Tecnológico del Azuay, mayo de 2025.
 
-- Página de presentación del proyecto: https://kuntur-tutorias-4hvwxh3.gamma.site/
-- Video de demostración: [enlace video]
+Página de presentación del proyecto: https://kuntur-tutorias-4hvwxh3.gamma.site/
 
 ## Capturas
 
@@ -36,7 +35,7 @@ Todas las capturas usan la base de ejemplo con datos ficticios.
 
 ## Stack y arquitectura
 
-Java · Swing (FlatLaf) · db4o 7.2 (base de objetos en un archivo) · JFreeChart 1.0.19 · iText 5.5.12 · JCalendar 1.4 · JavaFX 13 (video) · BCrypt (spring-security-crypto) · NetBeans/Ant
+Java · Swing (FlatLaf) · db4o 7.2 (base de objetos en un archivo) · JFreeChart 1.0.19 · iText 5.5.12 · JCalendar 1.4 · JavaFX 13 · BCrypt (spring-security-crypto) · NetBeans/Ant
 
 Separación por paquetes: `Interfaces_*` (ventanas Swing por rol), `controlador` (clases `*CRUD`, reportes y gráficos) y `modelo` (entidades y validaciones).
 
@@ -57,7 +56,7 @@ flowchart LR
 - NetBeans con soporte para proyectos Ant.
 
 ### Pasos
-1. **JavaFX 13** (solo para el video de la pantalla de inicio del estudiante): descarga el [JavaFX SDK 13 para Windows x64](https://download2.gluonhq.com/openjfx/13/openjfx-13_windows-x64_bin-sdk.zip) y descomprímelo para que quede esta ruta:
+1. **JavaFX 13** (lo usa la pantalla de inicio del estudiante): descarga el [JavaFX SDK 13 para Windows x64](https://download2.gluonhq.com/openjfx/13/openjfx-13_windows-x64_bin-sdk.zip) y descomprímelo para que quede esta ruta:
    ```
    Librerias/openjfx-13_windows-x64_bin-sdk/javafx-sdk-13/lib/
    ```
@@ -99,7 +98,7 @@ Fui Scrum Master y desarrollador en un equipo de 3 personas.
 ### Revisión posterior (diciembre de 2026)
 - **Configuración externa**: el código de registro de administradores, la ruta de la base y la carpeta de reportes se leen de `config.properties` o de variables de entorno.
 - **Base de ejemplo con datos ficticios**: generador incluido en el repositorio. La base real del proyecto no se publica.
-- **Corrección de fallos**: búsqueda de tutorías por ID e IDs únicos, pantalla del estudiante sin el video, reportes PDF que dependían de OneDrive, porcentajes de los gráficos y textos de la interfaz.
+- **Corrección de fallos**: búsqueda de tutorías por ID e IDs únicos, pantalla de inicio del estudiante, reportes PDF que dependían de OneDrive, porcentajes de los gráficos y textos de la interfaz.
 - **Contraseñas con BCrypt**, con migración de las existentes.
 - **Limpieza**: librerías sin uso, rutas de equipos personales y ortografía.
 
