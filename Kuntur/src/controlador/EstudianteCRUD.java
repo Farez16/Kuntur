@@ -17,6 +17,7 @@ public class EstudianteCRUD {
     }
 
     public void crearEstudiante(Estudiante estudiante) {
+        estudiante.setPassword(modelo.Contrasenas.hashSiHaceFalta(estudiante.getPassword()));
         ObjectContainer base = Db4o.openFile(RUTA_BASE_DATOS);
         try {
             base.store(estudiante);
@@ -83,7 +84,7 @@ public class EstudianteCRUD {
                 estuExistente.setTelefono(estuActualizado.getTelefono());
 
                 if (estuActualizado.getPassword() != null && !estuActualizado.getPassword().isEmpty()) {
-                    estuExistente.setPassword(estuActualizado.getPassword());
+                    estuExistente.setPassword(modelo.Contrasenas.hashSiHaceFalta(estuActualizado.getPassword()));
                 }
 
                 base.store(estuExistente);
@@ -168,16 +169,6 @@ public class EstudianteCRUD {
         }
     }
 
-    // Método para verificar la contraseña en la base de datos (para pruebas)
-    public static void verificarContraseñaEnDB(String cedula) {
-        EstudianteCRUD crud = new EstudianteCRUD();
-        Estudiante e = crud.obtenerEstudiantePorCedula(cedula);
-        if (e != null) {
-            System.out.println("Contraseña en DB: " + e.getPassword());
-        } else {
-            System.out.println("Estudiante no encontrado.");
-        }
-    }
 
     public int contarEstudiantes() {
         ObjectContainer base = Db4o.openFile(modelo.Configuracion.rutaBaseDatos());

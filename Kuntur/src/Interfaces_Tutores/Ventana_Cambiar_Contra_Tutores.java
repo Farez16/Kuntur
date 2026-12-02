@@ -339,7 +339,7 @@ public class Ventana_Cambiar_Contra_Tutores extends javax.swing.JFrame {
         return;
         }
 
-        if (!contraseñaActual.equals(tutorActual.getPassword())) {
+        if (!modelo.Contrasenas.verificar(contraseñaActual, tutorActual.getPassword())) {
         JOptionPane.showMessageDialog(this, " Error: La contraseña actual es incorrecta.");
         return;
         }
@@ -349,7 +349,7 @@ public class Ventana_Cambiar_Contra_Tutores extends javax.swing.JFrame {
             return;
         }
 
-        if (!contraseñaActual.equals(tutorActual.getPassword())) {
+        if (!modelo.Contrasenas.verificar(contraseñaActual, tutorActual.getPassword())) {
             JOptionPane.showMessageDialog(this, " Error: La contraseña actual es incorrecta.");
             return;
         }

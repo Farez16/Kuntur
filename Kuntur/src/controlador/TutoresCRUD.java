@@ -19,7 +19,8 @@ public class TutoresCRUD {
 
     // Método para crear un tutor en la base de datos
     public void crearTutor(Tutor tutor) {
-        // Guardamos el tutor en la base de datos
+        // Guardamos el tutor en la base de datos (contraseña con BCrypt)
+        tutor.setPassword(modelo.Contrasenas.hashSiHaceFalta(tutor.getPassword()));
         ObjectContainer base = Db4o.openFile(modelo.Configuracion.rutaBaseDatos());
         base.store(tutor);
         base.close();
@@ -71,7 +72,7 @@ public class TutoresCRUD {
 
             // Asegurar que la contraseña también se actualice si se proporciona una nueva
             if (tutorActualizado.getPassword() != null && !tutorActualizado.getPassword().isEmpty()) {
-                tutorExistente.setPassword(tutorActualizado.getPassword());
+                tutorExistente.setPassword(modelo.Contrasenas.hashSiHaceFalta(tutorActualizado.getPassword()));
             }
 
             // Guardar cambios en la base de datos

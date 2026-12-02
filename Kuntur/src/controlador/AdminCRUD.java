@@ -22,6 +22,7 @@ public class AdminCRUD {
     admin.setApellido2(admin.getApellido2().toUpperCase());
     admin.setSexo(admin.getSexo().toUpperCase());
     admin.setProvincia(admin.getProvincia().toUpperCase());
+    admin.setPassword(modelo.Contrasenas.hashSiHaceFalta(admin.getPassword()));
         ObjectContainer base = Db4o.openFile(modelo.Configuracion.rutaBaseDatos());
         base.store(admin);
         base.close();

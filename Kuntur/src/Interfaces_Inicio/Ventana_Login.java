@@ -201,7 +201,8 @@ public class Ventana_Login extends javax.swing.JFrame {
         if (numero == 1) {
             Admin adminActual = controladorAdmin.obtenerAdminPorCedula(usuario);
             if (adminActual != null) {
-                if (adminActual.getPassword() != null && adminActual.getPassword().equals(txtPassword.getText())) {
+                if (modelo.Contrasenas.verificar(txtPassword.getText(), adminActual.getPassword())) {
+                    datos.MigrarContrasenas.migrarUsuario(Admin.class, usuario, txtPassword.getText());
                     Sesion_Usuario.setAdminActual(adminActual);
                     JOptionPane.showMessageDialog(null, "Sesión iniciada correctamente.");
 
@@ -219,7 +220,8 @@ public class Ventana_Login extends javax.swing.JFrame {
             TutoresCRUD controladorTutor = new TutoresCRUD();
             Tutor tutorActual = controladorTutor.obtenerTutorPorCedula(usuario);
 
-            if (tutorActual != null && tutorActual.getPassword().equals(txtPassword.getText())) {
+            if (tutorActual != null && modelo.Contrasenas.verificar(txtPassword.getText(), tutorActual.getPassword())) {
+                datos.MigrarContrasenas.migrarUsuario(Tutor.class, usuario, txtPassword.getText());
                 Sesion_Usuario.setTutorActual(tutorActual);
                 JOptionPane.showMessageDialog(null, "Sesión iniciada correctamente.");
 
@@ -240,7 +242,8 @@ public class Ventana_Login extends javax.swing.JFrame {
             // Verificar si el estudiante existe
             if (estudianteActual != null) {
                 // Validar si la contraseña es correcta
-                if (estudianteActual.getPassword() != null && estudianteActual.getPassword().equals(txtPassword.getText())) {
+                if (modelo.Contrasenas.verificar(txtPassword.getText(), estudianteActual.getPassword())) {
+                    datos.MigrarContrasenas.migrarUsuario(Estudiante.class, usuario, txtPassword.getText());
 
                     // Guardar el estudiante en la sesión
                     Sesion_Usuario.setEstudianteActual(estudianteActual);

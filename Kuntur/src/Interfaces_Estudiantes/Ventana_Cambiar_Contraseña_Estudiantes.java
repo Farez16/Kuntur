@@ -335,7 +335,7 @@ public class Ventana_Cambiar_Contraseña_Estudiantes extends javax.swing.JFrame 
             return;
         }
 
-        if (!contraseñaActual.equals(estudianteActual.getPassword())) {
+        if (!modelo.Contrasenas.verificar(contraseñaActual, estudianteActual.getPassword())) {
             JOptionPane.showMessageDialog(this, " Error: La contraseña actual es incorrecta.");
             return;
         }
