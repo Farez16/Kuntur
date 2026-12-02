@@ -2,6 +2,8 @@
 
 Aplicación de escritorio en Java para organizar tutorías entre estudiantes y tutores, con un administrador que gestiona materias, asignaciones, estadísticas y reportes. Proyecto académico en equipo, segundo ciclo, Instituto Superior Tecnológico del Azuay, mayo de 2025.
 
+**Propósito:** conectar a estudiantes de zonas rurales con tutores universitarios voluntarios, para que reciban tutorías de distintas materias sin salir de su comunidad.
+
 Página de presentación del proyecto: https://kuntur-tutorias-4hvwxh3.gamma.site/
 
 ## Capturas
@@ -91,11 +93,14 @@ Una base creada con la versión anterior guarda las contraseñas sin hash. Se co
 java -cp "build/classes;../Librerias/*" datos.MigrarContrasenas
 ```
 
-## Mi rol
+## Mi rol en el proyecto original (mayo de 2025)
 
 Fui Scrum Master y desarrollador en un equipo de 3 personas.
 
-### Revisión posterior (diciembre de 2026)
+## Revisión posterior (diciembre de 2026)
+
+Después de la entrega revisé el proyecto por mi cuenta para dejarlo publicable:
+
 - **Configuración externa**: el código de registro de administradores, la ruta de la base y la carpeta de reportes se leen de `config.properties` o de variables de entorno.
 - **Base de ejemplo con datos ficticios**: generador incluido en el repositorio. La base real del proyecto no se publica.
 - **Corrección de fallos**: búsqueda de tutorías por ID e IDs únicos, pantalla de inicio del estudiante, reportes PDF que dependían de OneDrive, porcentajes de los gráficos y textos de la interfaz.
