@@ -230,7 +230,7 @@ public class GraficosCRUD {
 
         // Personalizar el gráfico
         PiePlot plot = (PiePlot) chart.getPlot();
-        plot.setLabelGenerator(new StandardPieSectionLabelGenerator("{0}: {1} ({2}%)"));
+        plot.setLabelGenerator(new StandardPieSectionLabelGenerator("{0}: {1} ({2})"));
         plot.setInsets(new RectangleInsets(10.0, 10.0, 10.0, 10.0));
 
         // Asignar colores fijos a las secciones
@@ -271,7 +271,7 @@ public class GraficosCRUD {
 
         // Personalizar el gráfico
         PiePlot plot = (PiePlot) chart.getPlot();
-        plot.setLabelGenerator(new StandardPieSectionLabelGenerator("{0}: {1} ({2}%)"));
+        plot.setLabelGenerator(new StandardPieSectionLabelGenerator("{0}: {1} ({2})"));
         plot.setInsets(new RectangleInsets(10.0, 10.0, 10.0, 10.0));
 
         // Asignar colores aleatorios a las edades sin repetirse
@@ -318,7 +318,7 @@ public class GraficosCRUD {
 
         // Personalizar el gráfico
         PiePlot plot = (PiePlot) chart.getPlot();
-        plot.setLabelGenerator(new StandardPieSectionLabelGenerator("{0}: {1} ({2}%)"));
+        plot.setLabelGenerator(new StandardPieSectionLabelGenerator("{0}: {1} ({2})"));
         plot.setInsets(new RectangleInsets(10.0, 10.0, 10.0, 10.0));
 
         // Asignar colores fijos a los niveles educativos
@@ -360,7 +360,7 @@ public class GraficosCRUD {
 
         // Personalizar colores y etiquetas
         PiePlot plot = (PiePlot) chart.getPlot();
-        plot.setLabelGenerator(new StandardPieSectionLabelGenerator("{0}: {1} ({2}%)"));
+        plot.setLabelGenerator(new StandardPieSectionLabelGenerator("{0}: {1} ({2})"));
         plot.setInsets(new RectangleInsets(10.0, 10.0, 10.0, 10.0));
 
         // Asignar colores a los estados de tutoría
@@ -768,7 +768,7 @@ public class GraficosCRUD {
     
     // Personalizar el gráfico
     PiePlot plot = (PiePlot) chart.getPlot();
-    plot.setLabelGenerator(new StandardPieSectionLabelGenerator("{0}: {1} ({2}%)"));
+    plot.setLabelGenerator(new StandardPieSectionLabelGenerator("{0}: {1} ({2})"));
     plot.setInsets(new RectangleInsets(10.0, 10.0, 10.0, 10.0));
     
     // Asignar colores fijos a las secciones
