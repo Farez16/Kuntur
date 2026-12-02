@@ -52,28 +52,21 @@ if (adminActual != null) {
             return;
         }
 
-        // Obtener la ruta del escritorio del usuario
-        String rutaUsuario = System.getProperty("user.home");
-        String rutaReportes = rutaUsuario + "\\OneDrive\\Escritorio\\Reportes";
-
-        // Crear la carpeta si no existe
-        File carpeta = new File(rutaReportes);
-        if (!carpeta.exists()) {
-            carpeta.mkdirs();
-        }
+        // Carpeta de reportes configurable (REPORTES_DIR), por defecto en la carpeta del usuario
+        String rutaReportes = modelo.Configuracion.carpetaReportes();
 
         // Generar un nombre de archivo único con fecha y hora
         String timestamp = new SimpleDateFormat("yyyyMMdd_HHmmss").format(new Date());
-        String rutaArchivo = rutaReportes + "\\Reporte_Estudiantes_" + timestamp + ".pdf";
+        String rutaArchivo = rutaReportes + File.separator + "Reporte_Estudiantes_" + timestamp + ".pdf";
 
         PdfWriter.getInstance(documento, new FileOutputStream(rutaArchivo));
         documento.open();
 
         // Encabezado con el logo (Opcional)
         try {
-            File imagenFile = new File("src/Imagenes/Logo.png");
-            if (imagenFile.exists()) {
-                Image header = Image.getInstance(imagenFile.getAbsolutePath());
+            java.net.URL logo = Reportes.class.getResource("/Imagenes/Logo.png");
+            if (logo != null) {
+                Image header = Image.getInstance(logo);
                 header.scaleToFit(120, 80);
                 header.setAlignment(Chunk.ALIGN_CENTER);
                 documento.add(header);
@@ -154,11 +147,10 @@ if (adminActual != null) {
     public void ReportesMaterias() {
     Document documento = new Document();
     try {
-        String ruta = System.getProperty("user.home");
-        PdfWriter.getInstance(documento, new FileOutputStream(ruta + "\\OneDrive\\Escritorio\\Reportes/Reporte_Materias.pdf"));
+        PdfWriter.getInstance(documento, new FileOutputStream(modelo.Configuracion.carpetaReportes() + File.separator + "Reporte_Materias.pdf"));
 
         // Encabezado con el logo
-        Image header = Image.getInstance("src/Imagenes/Logo.png");
+        Image header = Image.getInstance(Reportes.class.getResource("/Imagenes/Logo.png"));
         header.scaleToFit(120, 80);  // Ajustar el tamaño del logo
         header.setAlignment(Chunk.ALIGN_CENTER);
 
@@ -227,11 +219,10 @@ if (adminActual != null) {
 public void ReportesTutores() {
     Document documento = new Document();
     try {
-        String ruta = System.getProperty("user.home");
-        PdfWriter.getInstance(documento, new FileOutputStream(ruta + "\\OneDrive\\Escritorio\\Reportes/Reporte_Tutores.pdf"));
+        PdfWriter.getInstance(documento, new FileOutputStream(modelo.Configuracion.carpetaReportes() + File.separator + "Reporte_Tutores.pdf"));
 
         // Añadir el encabezado con el logo
-        Image header = Image.getInstance("src/Imagenes/Logo.png");
+        Image header = Image.getInstance(Reportes.class.getResource("/Imagenes/Logo.png"));
         header.scaleToFit(120, 80);
         header.setAlignment(Chunk.ALIGN_CENTER);
         documento.open();
@@ -333,14 +324,13 @@ public void ReportesTutores() {
 public void ReportesTutorias() {
     Document documento = new Document(PageSize.A4.rotate()); // Ajusta a horizontal si es necesario
     try {
-        String ruta = System.getProperty("user.home");
-        PdfWriter.getInstance(documento, new FileOutputStream(ruta + "\\OneDrive\\Escritorio\\Reportes/Reporte_Tutorias.pdf"));
+        PdfWriter.getInstance(documento, new FileOutputStream(modelo.Configuracion.carpetaReportes() + File.separator + "Reporte_Tutorias.pdf"));
 
         // Configuración del documento
         documento.open();
 
         // Logo
-        Image header = Image.getInstance("src/Imagenes/Logo.png");
+        Image header = Image.getInstance(Reportes.class.getResource("/Imagenes/Logo.png"));
         header.scaleToFit(120, 80);
         header.setAlignment(Element.ALIGN_CENTER);
         documento.add(header);
@@ -428,8 +418,7 @@ private String formatFecha(Date fecha) {
 public void ReportesTutoriasPendientes() {
     Document documento = new Document(PageSize.A4.rotate());
     try {
-        String ruta = System.getProperty("user.home");
-        String rutaArchivo = ruta + "\\OneDrive\\Escritorio\\Reportes/Reporte_Tutorias_Pendientes.pdf";
+        String rutaArchivo = modelo.Configuracion.carpetaReportes() + File.separator + "Reporte_Tutorias_Pendientes.pdf";
         PdfWriter.getInstance(documento, new FileOutputStream(rutaArchivo));
 
         documento.open();
@@ -443,7 +432,7 @@ public void ReportesTutoriasPendientes() {
         String nombreTutorActual = tutorActual.getNombre().toUpperCase();
 
         // Logo
-        Image header = Image.getInstance("src/Imagenes/Logo.png");
+        Image header = Image.getInstance(Reportes.class.getResource("/Imagenes/Logo.png"));
         header.scaleToFit(120, 80);
         header.setAlignment(Element.ALIGN_CENTER);
         documento.add(header);
@@ -528,8 +517,7 @@ public void ReportesTutoriasPendientes() {
 public void ReportesTutoriasAceptadas() {
     Document documento = new Document(PageSize.A4.rotate());
     try {
-        String ruta = System.getProperty("user.home");
-        String rutaArchivo = ruta + "\\OneDrive\\Escritorio\\Reportes/Reporte_Tutorias_Aceptadas.pdf";
+        String rutaArchivo = modelo.Configuracion.carpetaReportes() + File.separator + "Reporte_Tutorias_Aceptadas.pdf";
         PdfWriter.getInstance(documento, new FileOutputStream(rutaArchivo));
 
         documento.open();
@@ -543,7 +531,7 @@ public void ReportesTutoriasAceptadas() {
         String nombreTutorActual = tutorActual.getNombre().toUpperCase();
 
         // Logo
-        Image header = Image.getInstance("src/Imagenes/Logo.png");
+        Image header = Image.getInstance(Reportes.class.getResource("/Imagenes/Logo.png"));
         header.scaleToFit(120, 80);
         header.setAlignment(Element.ALIGN_CENTER);
         documento.add(header);
@@ -629,9 +617,8 @@ public void ReportesTutoriasAceptadas() {
 public void ReportesTutoriasFinalizadas() {
     Document documento = new Document(PageSize.A4.rotate());
     try {
-        String ruta = System.getProperty("user.home");
         // Se ha cambiado el nombre del archivo para reflejar que es el reporte de Tutorías Finalizadas
-        String rutaArchivo = ruta + "\\OneDrive\\Escritorio\\Reportes/Reporte_Tutorias_Finalizadas.pdf";
+        String rutaArchivo = modelo.Configuracion.carpetaReportes() + File.separator + "Reporte_Tutorias_Finalizadas.pdf";
         
         PdfWriter.getInstance(documento, new FileOutputStream(rutaArchivo));
 
@@ -646,7 +633,7 @@ public void ReportesTutoriasFinalizadas() {
         String nombreTutorActual = tutorActual.getNombre().toUpperCase();
 
         // Logo
-        Image header = Image.getInstance("src/Imagenes/Logo.png");
+        Image header = Image.getInstance(Reportes.class.getResource("/Imagenes/Logo.png"));
         header.scaleToFit(120, 80);
         header.setAlignment(Element.ALIGN_CENTER);
         documento.add(header);
@@ -732,8 +719,7 @@ public void ReportesTutoriasFinalizadas() {
 public void ReportesTutoriasRechazadas() {
     Document documento = new Document(PageSize.A4.rotate());
     try {
-        String ruta = System.getProperty("user.home");
-        File outputFile = new File(ruta + "\\OneDrive\\Escritorio\\Reportes/Reporte_Tutorias_Rechazadas.pdf");
+        File outputFile = new File(modelo.Configuracion.carpetaReportes() + File.separator + "Reporte_Tutorias_Rechazadas.pdf");
 
         PdfWriter.getInstance(documento, new FileOutputStream(outputFile));
         documento.open();
@@ -747,7 +733,7 @@ public void ReportesTutoriasRechazadas() {
         String nombreTutorActual = tutorActual.getNombre().toUpperCase();
 
         // Logo
-        Image header = Image.getInstance("src/Imagenes/Logo.png");
+        Image header = Image.getInstance(Reportes.class.getResource("/Imagenes/Logo.png"));
         header.scaleToFit(120, 80);
         header.setAlignment(Element.ALIGN_CENTER);
         documento.add(header);
@@ -835,7 +821,7 @@ public void ReportesTutoriasRechazadas() {
 
     private void agregarEncabezado(Document documento, String titulo) throws DocumentException, IOException {
         try {
-            Image header = Image.getInstance("src/Imagenes/Logo.png");
+            Image header = Image.getInstance(Reportes.class.getResource("/Imagenes/Logo.png"));
             header.scaleToFit(100, 70);
             header.setAlignment(Chunk.ALIGN_CENTER);
             documento.add(header);
