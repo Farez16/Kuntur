@@ -184,24 +184,8 @@ public class Ventana_Tutorias_Estudiante extends javax.swing.JFrame {
     }
 
     private void CrearId() {
-        // Generar código único para la tutoría
-        ObjectContainer Base = Db4o.openFile(modelo.Configuracion.rutaBaseDatos());
-        Tutoria tamaño = new Tutoria();
-        ObjectSet<Tutoria> resultado = Base.get(tamaño);
-        int numTutotoria = resultado.size();
-        numTutotoria += 1;
-        String codigoTutoria = "TUTO-" + numTutotoria;
-        Base.close();
-
-        TutoriaCRUD materiasCRUD = new TutoriaCRUD();
-        if (materiasCRUD.comprobarTutoria(codigoTutoria) > 0) {
-            numTutotoria += 1;
-            String nuevocodigoTutoria = "TUTO-" + numTutotoria;
-            txtIdTutoria.setText(nuevocodigoTutoria);
-        } else {
-            txtIdTutoria.setText(codigoTutoria);
-        }
-        Base.close();
+        // Código único para la tutoría: el mayor TUTO-n existente + 1
+        txtIdTutoria.setText(new TutoriaCRUD().generarSiguienteId());
     }
 
     /**

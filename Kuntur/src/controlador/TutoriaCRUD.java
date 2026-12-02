@@ -28,18 +28,49 @@ public class TutoriaCRUD {
         base.close();
     }
 
+    // Busca tutorías solo por idTutoria (consulta SODA).
+    // Un objeto de ejemplo con campos "" no sirve: db4o usa esos "" como filtros.
+    private static ObjectSet<Tutoria> buscarPorId(ObjectContainer base, String idTutoria) {
+        Query query = base.query();
+        query.constrain(Tutoria.class);
+        query.descend("idTutoria").constrain(idTutoria);
+        return query.execute();
+    }
+
     // Método para comprobar si una tutoría existe en la base de datos por su ID
     public int comprobarTutoria(String idTutoria) {
         ObjectContainer base = Db4o.openFile(modelo.Configuracion.rutaBaseDatos());
-        Tutoria tutoria = new Tutoria(idTutoria, null, null, "", "", "", "", null, "", "", "", "", "", ""); // Creamos un ejemplo con solo el ID
-        ObjectSet<Tutoria> resultado = base.queryByExample(tutoria);
+        try {
+            return buscarPorId(base, idTutoria).isEmpty() ? 0 : 1;
+        } finally {
+            base.close();
+        }
+    }
 
-        if (resultado.isEmpty()) {
+    /**
+     * Siguiente ID libre con formato TUTO-n: el mayor número existente + 1.
+     * Así no se repite un ID aunque se hayan eliminado tutorías.
+     */
+    public String generarSiguienteId() {
+        ObjectContainer base = Db4o.openFile(modelo.Configuracion.rutaBaseDatos());
+        try {
+            int mayor = 0;
+            Query query = base.query();
+            query.constrain(Tutoria.class);
+            ObjectSet<Tutoria> todas = query.execute();
+            for (Tutoria t : todas) {
+                String id = t.getIdTutoria();
+                if (id != null && id.startsWith("TUTO-")) {
+                    try {
+                        mayor = Math.max(mayor, Integer.parseInt(id.substring(5).trim()));
+                    } catch (NumberFormatException e) {
+                        // ID con otro formato: se ignora
+                    }
+                }
+            }
+            return "TUTO-" + (mayor + 1);
+        } finally {
             base.close();
-            return 0; // No se encontró la tutoría
-        } else {
-            base.close();
-            return 1; // Tutoría encontrada
         }
     }
 
@@ -48,15 +79,8 @@ public class TutoriaCRUD {
         try {
             base = Db4o.openFile(modelo.Configuracion.rutaBaseDatos());
 
-            // Depuración: Verificar los valores de la tutoría actualizada
-            System.out.println("Actualizando tutoría con ID: " + tutoriaActualizada.getIdTutoria());
-            System.out.println("Nuevos valores: " + tutoriaActualizada);
-
-            // Crear un objeto de búsqueda solo con el ID
-            Tutoria tutoriaBusqueda = new Tutoria(tutoriaActualizada.getIdTutoria(), null, null, "", "", "", "", null, "", "", "", "", "", "");
-
             // Buscar la tutoría utilizando solo el ID
-            ObjectSet<Tutoria> resultado = base.queryByExample(tutoriaBusqueda);
+            ObjectSet<Tutoria> resultado = buscarPorId(base, tutoriaActualizada.getIdTutoria());
 
             if (resultado.isEmpty()) {
                 System.out.println("No se encontró la tutoría con ID: " + tutoriaActualizada.getIdTutoria());
