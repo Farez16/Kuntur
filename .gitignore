@@ -1,0 +1,30 @@
+# Datos reales y notas locales (no se suben)
+Proyecto.yap
+Usuarios Registrados LEER.txt
+Ruta Base de Datos.txt
+*.pdf
+
+# Base de datos local generada (ver Kuntur/src/datos/GenerarDatosEjemplo.java)
+Kuntur/data/
+*.yap
+
+# Configuración local con secretos
+Kuntur/config.properties
+
+# Video de demostración (se publica aparte)
+Kuntur/src/Videos/*.mp4
+
+# NetBeans / Ant
+Kuntur/build/
+Kuntur/dist/
+Kuntur/nbproject/private/
+*.class
+
+# Editores y sistema
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+
+# Análisis local
+ANALISIS.md

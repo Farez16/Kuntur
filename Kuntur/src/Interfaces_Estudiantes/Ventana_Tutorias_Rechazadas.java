@@ -1,0 +1,547 @@
+package Interfaces_Estudiantes;
+
+import Interfaces_Tutores.*;
+import Interfaces_Inicio.Ventana_Inicio;
+import modelo.Estudiante;
+import controlador.TutoriaCRUD;
+import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.Image;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.List;
+import javax.swing.ImageIcon;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.ListSelectionModel;
+import javax.swing.SwingConstants;
+import javax.swing.event.ListSelectionEvent;
+import javax.swing.event.ListSelectionListener;
+import javax.swing.table.DefaultTableCellRenderer;
+import javax.swing.table.DefaultTableModel;
+import javax.swing.table.JTableHeader;
+import javax.swing.table.TableRowSorter;
+import modelo.Horarios;
+import modelo.Sesion_Usuario;
+import modelo.Tutoria;
+
+public class Ventana_Tutorias_Rechazadas extends javax.swing.JFrame {
+
+    private Estudiante estudianteActual;
+    DefaultTableModel modeloTabla = new DefaultTableModel();
+
+    /**
+     * Creates new form Vista_Estudiante
+     */
+    public Ventana_Tutorias_Rechazadas() {
+        // Obtener el Estudiante desde la sesión
+        this.estudianteActual = Sesion_Usuario.getEstudianteActual();  // Se obtiene el Estudiante desde la sesión
+
+        initComponents();
+        lblBienvenido.setText(estudianteActual.getNombre1().toUpperCase() + " " + estudianteActual.getApellido1().toUpperCase());
+
+        // Definir las columnas de la tabla
+        String[] columnas = {"Id", "MATERIA", "TEMA", "NIVEL EDUCATIVO", "FECHA", "HORARIO"};
+        DefaultTableModel modelo = new DefaultTableModel(null, columnas);
+        jTable2.setModel(modelo);
+
+        DefaultTableCellRenderer centrado = new DefaultTableCellRenderer();
+        centrado.setHorizontalAlignment(DefaultTableCellRenderer.CENTER);
+        for (int i = 0; i < jTable2.getColumnCount(); i++) {
+            jTable2.getColumnModel().getColumn(i).setCellRenderer(centrado);
+        }
+        int[] anchos = {10, 100, 150, 180, 50, 40}; // Definir anchos personalizados
+
+        for (int i = 0; i < jTable2.getColumnCount(); i++) {
+            jTable2.getColumnModel().getColumn(i).setPreferredWidth(anchos[i]);
+        }
+        // Agregar un MouseListener a la tabla para cambiar el color de la fila seleccionada
+        jTable2.addMouseListener(new java.awt.event.MouseAdapter() {
+            @Override
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                int row = jTable2.rowAtPoint(evt.getPoint()); // Obtener la fila clickeada
+                if (row >= 0) {
+                    // Cambiar el color de fondo de la fila seleccionada
+                    // Establecer el color de fondo de la fila seleccionada con valores RGB
+                    jTable2.setSelectionBackground(new Color(0, 153, 204));  
+
+                    String idTutoria = jTable2.getValueAt(row, 0).toString(); // Suponiendo que la columna 0 contiene el ID
+
+                    TutoriaCRUD controlador = new TutoriaCRUD();
+                    // Buscar la tutoría por ID
+                    Tutoria tuto = controlador.obtenerTutoriaPorId(idTutoria);
+                    tuto.getDescripcion();
+
+                    // Mostrar la descripción en el JTextArea correspondiente
+                    txtObservacion.setText(tuto.getDescripcion());
+                }
+            }
+        });
+        jTable2.setDefaultEditor(Object.class, null);  // Deshabilitar la edición
+        jTable2.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        jTable2.getTableHeader().setReorderingAllowed(false);
+        JTableHeader header = jTable2.getTableHeader();
+        header.setPreferredSize(new Dimension(header.getWidth(), 25));
+
+        String estudianteNombreCompleto = estudianteActual.getNombre1() + " " + estudianteActual.getApellido1();
+        estudianteNombreCompleto = estudianteNombreCompleto.trim().toUpperCase();
+        System.out.println(estudianteNombreCompleto);
+        // Cargar las solicitudes en la tabla
+        cargarSolicitudesEnTabla();
+
+        // Cargar las materias y tutores en los ComboBox
+        // Configuración adicional de la ventana
+        setResizable(false);
+        this.setSize(1100, 600);
+        this.setLocationRelativeTo(null);
+        txtObservacion.setLineWrap(true); // Habilita el ajuste automático de línea
+        txtObservacion.setWrapStyleWord(true);
+        txtObservacion.setEditable(false);
+        lblBienvenido.setHorizontalAlignment(SwingConstants.CENTER); // Centra horizontalmente
+        lblBienvenido.setVerticalAlignment(SwingConstants.CENTER);   // Centra verticalmente
+        lblBienvenido1.setHorizontalAlignment(SwingConstants.CENTER); // Centra horizontalmente
+        lblBienvenido1.setVerticalAlignment(SwingConstants.CENTER);
+        
+
+    }
+
+    /**
+     * This method is called from within the constructor to initialize the form.
+     * WARNING: Do NOT modify this code. The content of this method is always
+     * regenerated by the Form Editor.
+     */
+    @SuppressWarnings("unchecked")
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    private void initComponents() {
+
+        fondoazul = new javax.swing.JPanel();
+        jLabel4 = new javax.swing.JLabel();
+        lblBienvenido = new javax.swing.JLabel();
+        lblBienvenido1 = new javax.swing.JLabel();
+        jPanel2 = new javax.swing.JPanel();
+        jScrollPane3 = new javax.swing.JScrollPane();
+        jTable2 = new javax.swing.JTable();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        txtObservacion = new javax.swing.JTextArea();
+        jButton1 = new javax.swing.JButton();
+        jLabel1 = new javax.swing.JLabel();
+        jLabel3 = new javax.swing.JLabel();
+        jLabel2 = new javax.swing.JLabel();
+        jLabel11 = new javax.swing.JLabel();
+        btnsalir = new javax.swing.JButton();
+        Home = new javax.swing.JButton();
+        Home1 = new javax.swing.JButton();
+        Home2 = new javax.swing.JButton();
+        Home3 = new javax.swing.JButton();
+        Home4 = new javax.swing.JButton();
+        jLabel8 = new javax.swing.JLabel();
+
+        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setMaximumSize(new java.awt.Dimension(1100, 600));
+        setMinimumSize(new java.awt.Dimension(1100, 600));
+        setSize(new java.awt.Dimension(1100, 600));
+        getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        fondoazul.setBackground(new java.awt.Color(0, 153, 204));
+        fondoazul.setMaximumSize(new java.awt.Dimension(1100, 600));
+        fondoazul.setMinimumSize(new java.awt.Dimension(1100, 600));
+        fondoazul.setPreferredSize(new java.awt.Dimension(1100, 600));
+        fondoazul.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        jLabel4.addAncestorListener(new javax.swing.event.AncestorListener() {
+            public void ancestorAdded(javax.swing.event.AncestorEvent evt) {
+                jLabel4AncestorAdded(evt);
+            }
+            public void ancestorMoved(javax.swing.event.AncestorEvent evt) {
+            }
+            public void ancestorRemoved(javax.swing.event.AncestorEvent evt) {
+            }
+        });
+        fondoazul.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(55, 40, 100, 100));
+
+        lblBienvenido.setBackground(new java.awt.Color(0, 153, 204));
+        lblBienvenido.setFont(new java.awt.Font("SansSerif", 1, 16)); // NOI18N
+        lblBienvenido.setForeground(new java.awt.Color(255, 255, 255));
+        lblBienvenido.setText("Bienvenido/USER");
+        fondoazul.add(lblBienvenido, new org.netbeans.lib.awtextra.AbsoluteConstraints(2, 140, 210, 40));
+
+        lblBienvenido1.setBackground(new java.awt.Color(0, 153, 204));
+        lblBienvenido1.setFont(new java.awt.Font("SansSerif", 1, 16)); // NOI18N
+        lblBienvenido1.setForeground(new java.awt.Color(255, 255, 255));
+        lblBienvenido1.setText("Bienvenido");
+        fondoazul.add(lblBienvenido1, new org.netbeans.lib.awtextra.AbsoluteConstraints(2, 0, 210, 40));
+
+        jPanel2.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel2.setMaximumSize(new java.awt.Dimension(850, 480));
+        jPanel2.setMinimumSize(new java.awt.Dimension(850, 480));
+        jPanel2.setPreferredSize(new java.awt.Dimension(850, 480));
+        jPanel2.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        jTable2.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
+            },
+            new String [] {
+                "Title 1", "Title 2", "Title 3", "Title 4"
+            }
+        ));
+        jTable2.setGridColor(new java.awt.Color(102, 102, 102));
+        jTable2.setMaximumSize(new java.awt.Dimension(300, 80));
+        jTable2.setPreferredSize(new java.awt.Dimension(290, 80));
+        jTable2.setRowHeight(25);
+        jTable2.setShowHorizontalLines(true);
+        jScrollPane3.setViewportView(jTable2);
+
+        jPanel2.add(jScrollPane3, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 850, 310));
+
+        txtObservacion.setColumns(20);
+        txtObservacion.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        txtObservacion.setRows(5);
+        txtObservacion.setBorder(null);
+        jScrollPane1.setViewportView(txtObservacion);
+
+        jPanel2.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(450, 350, 380, -1));
+
+        jButton1.setBackground(new java.awt.Color(0, 153, 204));
+        jButton1.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jButton1.setForeground(new java.awt.Color(255, 255, 255));
+        jButton1.setText("   REAGENDAR");
+        jButton1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jButton1.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+        jButton1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton1ActionPerformed(evt);
+            }
+        });
+        jPanel2.add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(160, 380, 140, 50));
+
+        jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        jLabel1.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel1.setText("OBSERVACION");
+        jPanel2.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(580, 320, 130, 30));
+
+        jLabel3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/icons8-calendario.gif"))); // NOI18N
+        jPanel2.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 380, -1, -1));
+
+        fondoazul.add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(215, 60, 850, 480));
+
+        jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 32)); // NOI18N
+        jLabel2.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel2.setText("REAGENDA TUTORIAS RECHAZADAS");
+        fondoazul.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(384, 6, -1, -1));
+
+        jLabel11.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/LogoKUn60x60.png"))); // NOI18N
+        fondoazul.add(jLabel11, new org.netbeans.lib.awtextra.AbsoluteConstraints(1000, 0, 60, -1));
+
+        btnsalir.setBackground(new java.awt.Color(0, 153, 204));
+        btnsalir.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        btnsalir.setForeground(new java.awt.Color(255, 255, 255));
+        btnsalir.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/cerrar_sesion.png"))); // NOI18N
+        btnsalir.setText("CERRAR  SESION");
+        btnsalir.setBorder(javax.swing.BorderFactory.createMatteBorder(0, 1, 0, 1, new java.awt.Color(0, 0, 0)));
+        btnsalir.setBorderPainted(false);
+        btnsalir.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btnsalir.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnsalirActionPerformed(evt);
+            }
+        });
+        fondoazul.add(btnsalir, new org.netbeans.lib.awtextra.AbsoluteConstraints(2, 500, 210, 40));
+
+        Home.setBackground(new java.awt.Color(0, 153, 204));
+        Home.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        Home.setForeground(new java.awt.Color(255, 255, 255));
+        Home.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/hogar (1).png"))); // NOI18N
+        Home.setText("    INICIO");
+        Home.setBorderPainted(false);
+        Home.setFocusPainted(false);
+        Home.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        Home.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+        Home.setMaximumSize(new java.awt.Dimension(200, 40));
+        Home.setMinimumSize(new java.awt.Dimension(200, 40));
+        Home.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                HomeActionPerformed(evt);
+            }
+        });
+        fondoazul.add(Home, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 230, 210, 40));
+
+        Home1.setBackground(new java.awt.Color(0, 153, 204));
+        Home1.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        Home1.setForeground(new java.awt.Color(255, 255, 255));
+        Home1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/Perfil_TuT.png"))); // NOI18N
+        Home1.setText("    PERFIL");
+        Home1.setBorderPainted(false);
+        Home1.setFocusPainted(false);
+        Home1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        Home1.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+        Home1.setMaximumSize(new java.awt.Dimension(200, 40));
+        Home1.setMinimumSize(new java.awt.Dimension(200, 40));
+        Home1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                Home1ActionPerformed(evt);
+            }
+        });
+        fondoazul.add(Home1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 270, 210, 40));
+
+        Home2.setBackground(new java.awt.Color(0, 153, 204));
+        Home2.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        Home2.setForeground(new java.awt.Color(255, 255, 255));
+        Home2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/Solicitudes_1.png"))); // NOI18N
+        Home2.setText("    SOLICITAR");
+        Home2.setBorderPainted(false);
+        Home2.setFocusPainted(false);
+        Home2.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        Home2.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+        Home2.setMaximumSize(new java.awt.Dimension(200, 40));
+        Home2.setMinimumSize(new java.awt.Dimension(200, 40));
+        Home2.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                Home2ActionPerformed(evt);
+            }
+        });
+        fondoazul.add(Home2, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 310, 210, 40));
+
+        Home3.setBackground(new java.awt.Color(0, 153, 204));
+        Home3.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        Home3.setForeground(new java.awt.Color(255, 255, 255));
+        Home3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/Mis_Tutoria.png"))); // NOI18N
+        Home3.setText("    MIS TUTORIAS");
+        Home3.setBorderPainted(false);
+        Home3.setFocusPainted(false);
+        Home3.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        Home3.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+        Home3.setMaximumSize(new java.awt.Dimension(200, 40));
+        Home3.setMinimumSize(new java.awt.Dimension(200, 40));
+        Home3.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                Home3ActionPerformed(evt);
+            }
+        });
+        fondoazul.add(Home3, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 350, 210, 40));
+
+        Home4.setBackground(new java.awt.Color(0, 153, 204));
+        Home4.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        Home4.setForeground(new java.awt.Color(255, 255, 255));
+        Home4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/Calificaciones.png"))); // NOI18N
+        Home4.setText("    REAGENDAR");
+        Home4.setBorderPainted(false);
+        Home4.setFocusPainted(false);
+        Home4.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        Home4.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+        Home4.setMaximumSize(new java.awt.Dimension(200, 40));
+        Home4.setMinimumSize(new java.awt.Dimension(200, 40));
+        Home4.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                Home4ActionPerformed(evt);
+            }
+        });
+        fondoazul.add(Home4, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 390, 210, 40));
+
+        jLabel8.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel8.setText("© KUNTUR @Desarrollo de Software @ TEC Azuay @A, B, J.");
+        fondoazul.add(jLabel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(510, 542, -1, -1));
+
+        getContentPane().add(fondoazul, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1100, 600));
+
+        pack();
+    }// </editor-fold>//GEN-END:initComponents
+
+    private void jLabel4AncestorAdded(javax.swing.event.AncestorEvent evt) {//GEN-FIRST:event_jLabel4AncestorAdded
+        cargarImagenAlInicio(jLabel4);
+    }//GEN-LAST:event_jLabel4AncestorAdded
+
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+        int filaSeleccionada = jTable2.getSelectedRow();
+        TutoriaCRUD controlador = new TutoriaCRUD();
+
+        if (filaSeleccionada != -1) { // Verifica si hay una fila seleccionada
+            String id = jTable2.getValueAt(filaSeleccionada, 0).toString();
+
+            // Buscar la tutoría
+            Tutoria tutoríaEncontrada = controlador.obtenerTutoriaPorId(id);
+
+            if (tutoríaEncontrada != null) {
+                // Mostrar los datos de la tutoría encontrada
+                System.out.println(tutoríaEncontrada);
+                Ventana_Tutorias_Estudiante ventana = new Ventana_Tutorias_Estudiante(tutoríaEncontrada);
+                ventana.setVisible(true);
+
+                this.dispose();
+            } else {
+                JOptionPane.showMessageDialog(this, "No se encontró la tutoría", "Error", JOptionPane.ERROR_MESSAGE);
+            }
+        } else {
+            JOptionPane.showMessageDialog(this, "Por favor selecciona una fila primero", "Advertencia", JOptionPane.WARNING_MESSAGE);
+        }
+    }//GEN-LAST:event_jButton1ActionPerformed
+
+    private void btnsalirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnsalirActionPerformed
+        // TODO add your handling code here:
+        Ventana_Inicio ventana = new Ventana_Inicio();
+        this.setVisible(false);
+        ventana.setVisible(true);
+    }//GEN-LAST:event_btnsalirActionPerformed
+
+    private void HomeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_HomeActionPerformed
+        // TODO add your handling code here:
+        Ventana_Inicio_Estudiantes ventana = new Ventana_Inicio_Estudiantes();
+        this.setVisible(false);
+        ventana.setSize(1100,600);
+        ventana.setVisible(true);
+    }//GEN-LAST:event_HomeActionPerformed
+
+    private void Home1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Home1ActionPerformed
+        Ventana_Perfil_Estudiante ventana = new Ventana_Perfil_Estudiante();
+        this.dispose();
+        ventana.setSize(1100, 600);
+        ventana.setVisible(true);
+    }//GEN-LAST:event_Home1ActionPerformed
+
+    private void Home2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Home2ActionPerformed
+        // TODO add your handling code here:
+        Ventana_Tutorias_Estudiante ventana = new Ventana_Tutorias_Estudiante();
+        this.dispose();
+        ventana.setSize(1100, 600);
+        ventana.setVisible(true);
+    }//GEN-LAST:event_Home2ActionPerformed
+
+    private void Home3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Home3ActionPerformed
+        // TODO add your handling code here:
+        Vista_Mis_Tutorias_Estudiante ventana = new Vista_Mis_Tutorias_Estudiante();
+        this.dispose();
+        ventana.setSize(1100, 600);
+        ventana.setVisible(true);
+    }//GEN-LAST:event_Home3ActionPerformed
+
+    private void Home4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Home4ActionPerformed
+        // TODO add your handling code here:
+        Ventana_Tutorias_Rechazadas ventana = new Ventana_Tutorias_Rechazadas();
+        this.dispose();
+        ventana.setSize(1100, 600);
+        ventana.setVisible(true);
+    }//GEN-LAST:event_Home4ActionPerformed
+
+    /**
+     * @param args the command line arguments
+     */
+    public static void main(String args[]) {
+        java.awt.EventQueue.invokeLater(new Runnable() {
+            public void run() {
+                // No necesitamos pasar el Estudiante aquí, ya que se obtiene desde la sesión
+                new Ventana_Tutorias_Rechazadas().setVisible(true);
+            }
+        });
+    }
+
+    // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton Home;
+    private javax.swing.JButton Home1;
+    private javax.swing.JButton Home2;
+    private javax.swing.JButton Home3;
+    private javax.swing.JButton Home4;
+    private javax.swing.JButton btnsalir;
+    private javax.swing.JPanel fondoazul;
+    private javax.swing.JButton jButton1;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel11;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel8;
+    private javax.swing.JPanel jPanel2;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JScrollPane jScrollPane3;
+    private javax.swing.JTable jTable2;
+    private javax.swing.JLabel lblBienvenido;
+    private javax.swing.JLabel lblBienvenido1;
+    private javax.swing.JTextArea txtObservacion;
+    // End of variables declaration//GEN-END:variables
+
+    public void cargarSolicitudesEnTabla() {
+        DefaultTableModel modelo = (DefaultTableModel) jTable2.getModel();
+        modelo.setRowCount(0); // Limpiar la tabla antes de actualizar
+
+        String estudianteNombreCompleto = estudianteActual.getNombre().toUpperCase();
+        List<Tutoria> tutorias = new TutoriaCRUD().listarTutorias();
+
+        SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy"); // Definir el formato de fecha
+
+        for (Tutoria t : tutorias) {
+            if ("RECHAZADA".equals(t.getEstado()) && estudianteNombreCompleto.equals(t.getListaEstudiantes())) {
+                // Guardar la fecha como Date para ordenarla correctamente
+                Date fecha = t.getHorario().getFecha();
+
+                modelo.addRow(new Object[]{
+                    t.getIdTutoria(),
+                    t.getNombreMateria(), // Materia de la tutoría
+                    t.getTemaTuto(), // Tema de la tutoría
+                    t.getNivelEducativo(),
+                    fecha, // Fecha como Date para ordenación
+                    (t.getHorario().getHoraInicio()+" - "+t.getHorario().getHoraFin())
+                });
+            }
+        }
+
+        // Habilitar ordenación de las filas
+        jTable2.setAutoCreateRowSorter(true);
+        TableRowSorter<DefaultTableModel> sorter = new TableRowSorter<>(modelo);
+        jTable2.setRowSorter(sorter);
+
+        // Renderizador para mostrar fechas en formato dd/MM/yyyy
+        DefaultTableCellRenderer dateRenderer = new DefaultTableCellRenderer() {
+            private final SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
+
+            @Override
+            public void setValue(Object value) {
+                if (value instanceof Date) {
+                    setText(sdf.format((Date) value));
+                } else {
+                    setText(value != null ? value.toString() : "");
+                }
+            }
+        };
+        jTable2.getColumnModel().getColumn(4).setCellRenderer(dateRenderer); // Aplicar renderizador a la columna "Fecha"
+
+        modelo.fireTableDataChanged(); // Forzar la actualización
+
+        jTable2.getColumnModel().getColumn(0).setWidth(0);
+        jTable2.getColumnModel().getColumn(0).setMinWidth(0);
+        jTable2.getColumnModel().getColumn(0).setMaxWidth(0);
+        jTable2.repaint();
+    }
+
+    private void cargarImagen(byte[] imageBytes, JLabel label) {
+        if (imageBytes != null && imageBytes.length > 0) {
+            try {
+                ImageIcon imageIcon = new ImageIcon(imageBytes);
+                if (label.getWidth() > 0 && label.getHeight() > 0) {
+                    Image image = imageIcon.getImage().getScaledInstance(label.getWidth(), label.getHeight(), Image.SCALE_SMOOTH);
+                    label.setIcon(new ImageIcon(image));
+                } else {
+                    label.setIcon(imageIcon); // Usar tamaño original si el label no está listo
+                }
+            } catch (Exception e) {
+                JOptionPane.showMessageDialog(this, "Error al cargar la imagen: " + e.getMessage());
+            }
+        } else {
+            label.setIcon(null);
+        }
+    }
+
+    private void cargarImagenAlInicio(JLabel label) {
+        if (estudianteActual != null && estudianteActual.getImagenBytes() != null) {
+            cargarImagen(estudianteActual.getImagenBytes(), label);
+        } else {
+            label.setIcon(null);
+        }
+    }
+
+}
