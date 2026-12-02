@@ -47,14 +47,26 @@ public class Ventana_Inicio_Estudiantes extends javax.swing.JFrame {
         
     }
 
+    // Misma mayúscula que la carpeta src/Videos (dentro de un .jar la ruta distingue mayúsculas)
+    private static final String RUTA_VIDEO = "Videos/Tutorias.mp4";
+
     private void initFXPanel() {
+        // El video de demostración no se incluye en el repositorio: si falta, se muestra un aviso
+        if (getClass().getClassLoader().getResource(RUTA_VIDEO) == null) {
+            JLabel aviso = new JLabel("Video de presentación no disponible.", SwingConstants.CENTER);
+            aviso.setFont(aviso.getFont().deriveFont(16f));
+            panelblanco.setBackground(java.awt.Color.WHITE);
+            panelblanco.add(aviso, BorderLayout.CENTER);
+            // Sin el reproductor (que se dibuja encima), el panel quedaba detrás del fondo
+            panelblanco.getParent().setComponentZOrder(panelblanco, 0);
+            return;
+        }
+
         JFXPanel fxPanel = new JFXPanel();
         panelblanco.add(fxPanel, BorderLayout.CENTER);
 
         Platform.runLater(() -> {
-            String videoPath = "videos/Tutorias.mp4";
-            System.out.println("Ruta del video: " + videoPath);
-            videoPlayer = new VideoPlayerCRUD(videoPath);
+            videoPlayer = new VideoPlayerCRUD(RUTA_VIDEO);
             StackPane root = videoPlayer.getVista();
             MediaPlayer mediaPlayer = videoPlayer.getMediaPlayer();
             mediaPlayer.setOnReady(() -> {
