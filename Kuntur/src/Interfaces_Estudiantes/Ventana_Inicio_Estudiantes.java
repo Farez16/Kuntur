@@ -51,12 +51,11 @@ public class Ventana_Inicio_Estudiantes extends javax.swing.JFrame {
     private static final String RUTA_VIDEO = "Videos/Tutorias.mp4";
 
     private void initFXPanel() {
-        // El video de demostración no se incluye en el repositorio: si falta, se muestra un aviso
+        // El video es de terceros y no se incluye en el repositorio: si falta, se muestra un aviso
+        // y, si VIDEO_URL está configurado, un botón para verlo en YouTube.
         if (getClass().getClassLoader().getResource(RUTA_VIDEO) == null) {
-            JLabel aviso = new JLabel("Video de presentación no disponible.", SwingConstants.CENTER);
-            aviso.setFont(aviso.getFont().deriveFont(16f));
             panelblanco.setBackground(java.awt.Color.WHITE);
-            panelblanco.add(aviso, BorderLayout.CENTER);
+            panelblanco.add(crearPanelSinVideo(modelo.Configuracion.get("VIDEO_URL")), BorderLayout.CENTER);
             // Sin el reproductor (que se dibuja encima), el panel quedaba detrás del fondo
             panelblanco.getParent().setComponentZOrder(panelblanco, 0);
             return;
@@ -95,6 +94,42 @@ public class Ventana_Inicio_Estudiantes extends javax.swing.JFrame {
             Scene scene = new Scene(layout);
             fxPanel.setScene(scene);
         });
+    }
+
+    /** Aviso de video no disponible y, si hay enlace, botón "Ver en YouTube". */
+    private javax.swing.JPanel crearPanelSinVideo(String urlVideo) {
+        javax.swing.JPanel panel = new javax.swing.JPanel(new java.awt.GridBagLayout());
+        panel.setBackground(java.awt.Color.WHITE);
+        java.awt.GridBagConstraints c = new java.awt.GridBagConstraints();
+        c.gridx = 0;
+        c.insets = new java.awt.Insets(8, 8, 8, 8);
+
+        JLabel aviso = new JLabel("Video de presentación no disponible.", SwingConstants.CENTER);
+        aviso.setFont(aviso.getFont().deriveFont(16f));
+        panel.add(aviso, c);
+
+        if (urlVideo != null && !urlVideo.isBlank()) {
+            javax.swing.JButton verEnYoutube = new javax.swing.JButton("Ver en YouTube");
+            verEnYoutube.setName("btnVerEnYoutube");
+            verEnYoutube.setFont(verEnYoutube.getFont().deriveFont(java.awt.Font.BOLD, 14f));
+            verEnYoutube.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+            verEnYoutube.addActionListener(e -> abrirEnNavegador(urlVideo.trim()));
+            c.gridy = 1;
+            panel.add(verEnYoutube, c);
+        }
+        return panel;
+    }
+
+    private void abrirEnNavegador(String url) {
+        try {
+            if (!url.startsWith("https://") && !url.startsWith("http://")) {
+                throw new IllegalArgumentException("VIDEO_URL debe empezar por http:// o https://");
+            }
+            java.awt.Desktop.getDesktop().browse(new java.net.URI(url));
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(this, "No se pudo abrir el enlace del video: " + ex.getMessage(),
+                    "Error", JOptionPane.ERROR_MESSAGE);
+        }
     }
 
     private void detenerVideo() {

@@ -11,7 +11,7 @@ Kuntur/data/
 # Configuración local con secretos
 Kuntur/config.properties
 
-# Video de demostración (se publica aparte)
+# Video de terceros: no se incluye en el repositorio
 Kuntur/src/Videos/*.mp4
 
 # NetBeans / Ant
