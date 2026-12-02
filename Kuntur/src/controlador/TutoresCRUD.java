@@ -20,14 +20,14 @@ public class TutoresCRUD {
     // Método para crear un tutor en la base de datos
     public void crearTutor(Tutor tutor) {
         // Guardamos el tutor en la base de datos
-        ObjectContainer base = Db4o.openFile("C:\\Base\\Proyecto.yap");
+        ObjectContainer base = Db4o.openFile(modelo.Configuracion.rutaBaseDatos());
         base.store(tutor);
         base.close();
     }
 
     // Método para comprobar si un tutor existe en la base de datos por su ID
     public int comprobarTutor(String cedula) {
-        ObjectContainer base = Db4o.openFile("C:\\Base\\Proyecto.yap");
+        ObjectContainer base = Db4o.openFile(modelo.Configuracion.rutaBaseDatos());
         Tutor tutor = new Tutor();
         tutor.setCedula(cedula);
         // Crear un ejemplo de Tutor con solo el ID proporcionado
@@ -45,7 +45,7 @@ public class TutoresCRUD {
     public int actualizarTutor(Tutor tutorActualizado) {
         ObjectContainer base = null;
         try {
-            base = Db4o.openFile("C:\\Base\\Proyecto.yap");
+            base = Db4o.openFile(modelo.Configuracion.rutaBaseDatos());
             Tutor tutorBusqueda = new Tutor();
             tutorBusqueda.setCedula(tutorActualizado.getCedula());
             ObjectSet<Tutor> resultado = base.queryByExample(tutorBusqueda);
@@ -88,7 +88,7 @@ public class TutoresCRUD {
     }
 
     public int eliminarTutor(String cedula) {
-        ObjectContainer base = Db4o.openFile("C:\\Base\\Proyecto.yap");
+        ObjectContainer base = Db4o.openFile(modelo.Configuracion.rutaBaseDatos());
         try {
             // Verificar si el tutor existe
             Tutor plantilla = new Tutor();
@@ -122,7 +122,7 @@ public class TutoresCRUD {
 
     public List<Tutor> listarTutores() {
         List<Tutor> tutores = new ArrayList<>();
-        ObjectContainer base = Db4o.openFile("C:\\Base\\Proyecto.yap");
+        ObjectContainer base = Db4o.openFile(modelo.Configuracion.rutaBaseDatos());
 
         // Realizamos una consulta para obtener todos los Tutores guardados en la base
         ObjectSet<Tutor> resultado = base.query(Tutor.class);
@@ -137,7 +137,7 @@ public class TutoresCRUD {
     }
 
     public Tutor obtenerTutorPorCedula(String cedula) {
-        ObjectContainer base = Db4o.openFile("C:\\Base\\Proyecto.yap");
+        ObjectContainer base = Db4o.openFile(modelo.Configuracion.rutaBaseDatos());
         Tutor tutor = new Tutor();
         tutor.setCedula(cedula);
 
@@ -154,7 +154,7 @@ public class TutoresCRUD {
     }
 
     public int contarTutores() {
-        ObjectContainer base = Db4o.openFile("C:\\Base\\Proyecto.yap");
+        ObjectContainer base = Db4o.openFile(modelo.Configuracion.rutaBaseDatos());
 
         // Consultamos todos los tutores
         ObjectSet<Tutor> resultado = base.query(Tutor.class);

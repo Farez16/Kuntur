@@ -18,7 +18,7 @@ public class HorariosCRUD {
 
     // Método para crear un horario en la base de datos
     public void crearHorario(String horaInicio, String horaFin, Date fecha) {
-        ObjectContainer base = Db4o.openFile("C:\\Base\\Proyecto.yap");
+        ObjectContainer base = Db4o.openFile(modelo.Configuracion.rutaBaseDatos());
         try {
             Horarios horario = new Horarios(horaInicio, horaFin, fecha);
             base.store(horario);
@@ -30,7 +30,7 @@ public class HorariosCRUD {
 
     // Método para obtener un horario por fecha
     public Horarios obtenerHorarioPorFecha(Date fecha) {
-        ObjectContainer base = Db4o.openFile("C:\\Base\\Proyecto.yap");
+        ObjectContainer base = Db4o.openFile(modelo.Configuracion.rutaBaseDatos());
         Horarios ejemplo = new Horarios("", "", fecha);  // Buscar por fecha
 
         ObjectSet<Horarios> resultado = base.queryByExample(ejemplo);
@@ -47,7 +47,7 @@ public class HorariosCRUD {
 
     // Método para actualizar un horario
     public int actualizarHorario(Horarios horarioActualizado) {
-        ObjectContainer base = Db4o.openFile("C:\\Base\\Proyecto.yap");
+        ObjectContainer base = Db4o.openFile(modelo.Configuracion.rutaBaseDatos());
         ObjectSet<Horarios> resultado = base.queryByExample(new Horarios("", "", horarioActualizado.getFecha()));
 
         if (resultado.isEmpty()) {
@@ -68,7 +68,7 @@ public class HorariosCRUD {
 
     // Método para eliminar un horario por fecha
     public int eliminarHorario(Date fecha) {
-        ObjectContainer base = Db4o.openFile("C:\\Base\\Proyecto.yap");
+        ObjectContainer base = Db4o.openFile(modelo.Configuracion.rutaBaseDatos());
         Horarios ejemplo = new Horarios("", "", fecha);  // Buscar por fecha
 
         ObjectSet<Horarios> resultado = base.queryByExample(ejemplo);
@@ -87,13 +87,13 @@ public class HorariosCRUD {
 
     // Método para listar todos los horarios
     public ObjectSet<Horarios> listarHorarios() {
-        ObjectContainer base = Db4o.openFile("C:\\Base\\Proyecto.yap");
+        ObjectContainer base = Db4o.openFile(modelo.Configuracion.rutaBaseDatos());
         ObjectSet<Horarios> resultado = base.query(Horarios.class);
         base.close();
         return resultado;
     }
 
     public ObjectContainer obtenerBase() {
-        return Db4o.openFile("C:\\Base\\Proyecto.yap");
+        return Db4o.openFile(modelo.Configuracion.rutaBaseDatos());
     }
 }

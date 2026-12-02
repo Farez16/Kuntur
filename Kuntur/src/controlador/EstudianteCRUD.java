@@ -11,7 +11,7 @@ import modelo.Tutoria;
 
 public class EstudianteCRUD {
 
-    private static final String RUTA_BASE_DATOS = "C:\\Base\\Proyecto.yap"; // Ruta relativa
+    private static final String RUTA_BASE_DATOS = modelo.Configuracion.rutaBaseDatos(); // Ruta relativa
 
     public EstudianteCRUD() {
     }
@@ -180,7 +180,7 @@ public class EstudianteCRUD {
     }
 
     public int contarEstudiantes() {
-        ObjectContainer base = Db4o.openFile("C:\\Base\\Proyecto.yap");
+        ObjectContainer base = Db4o.openFile(modelo.Configuracion.rutaBaseDatos());
 
         // Consultamos todos los estudiantes
         ObjectSet<Estudiante> resultado = base.query(Estudiante.class);

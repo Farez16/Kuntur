@@ -283,7 +283,7 @@ public class Validaciones {
         ObjectContainer base = null;
 
         try {
-            base = Db4o.openFile("C:\\Base\\Proyecto.yap");
+            base = Db4o.openFile(modelo.Configuracion.rutaBaseDatos());
             Materias materiaConsulta = new Materias(null, nombremateria, nivelEducativo);
             ObjectSet<Materias> materiasExistentes = base.queryByExample(materiaConsulta);
 
@@ -320,7 +320,7 @@ public class Validaciones {
         ObjectContainer base = null;
 
         try {
-            base = Db4o.openFile("C:\\Base\\Proyecto.yap");
+            base = Db4o.openFile(modelo.Configuracion.rutaBaseDatos());
 
             // 1. Crear un objeto Asignacion con los IDs a buscar
             Asignaciones asignacionConsulta = new Asignaciones(null, idMateria, idTutor);

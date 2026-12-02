@@ -32,7 +32,7 @@ public class Formulario_Registrar_Materias extends javax.swing.JFrame {
     }
 
     private void CrearId() {
-        ObjectContainer Base = Db4o.openFile("C:\\Base\\Proyecto.yap");
+        ObjectContainer Base = Db4o.openFile(modelo.Configuracion.rutaBaseDatos());
         Materias tamaño = new Materias();
 
         ObjectSet<Materias> resultado = Base.get(tamaño);

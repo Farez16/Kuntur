@@ -185,7 +185,7 @@ public class Ventana_Tutorias_Estudiante extends javax.swing.JFrame {
 
     private void CrearId() {
         // Generar código único para la tutoría
-        ObjectContainer Base = Db4o.openFile("C:\\Base\\Proyecto.yap");
+        ObjectContainer Base = Db4o.openFile(modelo.Configuracion.rutaBaseDatos());
         Tutoria tamaño = new Tutoria();
         ObjectSet<Tutoria> resultado = Base.get(tamaño);
         int numTutotoria = resultado.size();
@@ -857,7 +857,7 @@ private void cargarTutoresPorMateria(String materiaSeleccionada) {
     }
 
     public void cargarTutoresEnComboBox() {
-        ObjectContainer base = Db4o.openFile("C:\\Base\\Proyecto.yap");
+        ObjectContainer base = Db4o.openFile(modelo.Configuracion.rutaBaseDatos());
 
         try {
             // Consultar todas las categorías en la base de datos
@@ -879,7 +879,7 @@ private void cargarTutoresPorMateria(String materiaSeleccionada) {
     }
 
     public void cargarMateriasEnComboBox() {
-        ObjectContainer base = Db4o.openFile("C:\\Base\\Proyecto.yap");
+        ObjectContainer base = Db4o.openFile(modelo.Configuracion.rutaBaseDatos());
 
         try {
             // Consultar todas las categorías en la base de datos

@@ -18,14 +18,14 @@ public class MateriasCRUD {
     // Método para crear un persona en la base de datos
     public void crearMateria(Materias materia) {
         // Guardamos la persona en la base de datos
-        ObjectContainer base = Db4o.openFile("C:\\Base\\Proyecto.yap");
+        ObjectContainer base = Db4o.openFile(modelo.Configuracion.rutaBaseDatos());
         base.store(materia);
         base.close();
     }
 
     // Método para comprobar si una persona existe en la base de datos por su ID
     public int comprobarMateria(String Idmateria) {
-        ObjectContainer base = Db4o.openFile("C:\\Base\\Proyecto.yap");
+        ObjectContainer base = Db4o.openFile(modelo.Configuracion.rutaBaseDatos());
         // Crear un ejemplo de Persona con solo el ID proporcionado
         ObjectSet<Materias> resultado = base.queryByExample(new Materias(Idmateria, null, null));
         // Verificamos si el resultado está vacío
@@ -40,7 +40,7 @@ public class MateriasCRUD {
     }
 
     public Materias obtenerMateria(String Idmateria) {
-        ObjectContainer base = Db4o.openFile("C:\\Base\\Proyecto.yap");
+        ObjectContainer base = Db4o.openFile(modelo.Configuracion.rutaBaseDatos());
         try {
             // Crear el objeto ejemplo para buscar.
             Materias buscarMateria = new Materias(Idmateria, null, null);
@@ -59,7 +59,7 @@ public class MateriasCRUD {
     }
 
     public boolean actualizarMateria(Materias materiaActualizada) {
-        ObjectContainer base = Db4o.openFile("C:\\Base\\Proyecto.yap");
+        ObjectContainer base = Db4o.openFile(modelo.Configuracion.rutaBaseDatos());
         try {
             // Crear una persona con el ID para buscar en la base de datos
             Materias materiaBuscada = new Materias(materiaActualizada.getIdmateria(), null, null);
@@ -86,7 +86,7 @@ public class MateriasCRUD {
         }
     }
     public int eliminarMateria(String Idmateria) {
-    ObjectContainer base = Db4o.openFile("C:\\Base\\Proyecto.yap");
+    ObjectContainer base = Db4o.openFile(modelo.Configuracion.rutaBaseDatos());
     try {
         // 1. Verificar si la asignación existe
         Asignaciones plantilla = new Asignaciones(Idmateria, null, null);
@@ -114,7 +114,7 @@ public class MateriasCRUD {
     }
 }
     public List<Materias> buscarMaterias() {
-        ObjectContainer base = Db4o.openFile("C:\\Base\\Proyecto.yap");
+        ObjectContainer base = Db4o.openFile(modelo.Configuracion.rutaBaseDatos());
         Materias buscarMateria = new Materias(null, null, null);
         ObjectSet resultadoBusqueda = base.get(buscarMateria);
         List<Materias> materias = new ArrayList<>();
@@ -128,7 +128,7 @@ public class MateriasCRUD {
     }
 
     public Materias obtenerMateriaPorNombre(String nombremateria) {
-        ObjectContainer base = Db4o.openFile("C:\\Base\\Proyecto.yap");
+        ObjectContainer base = Db4o.openFile(modelo.Configuracion.rutaBaseDatos());
         try {
             // Crear el objeto ejemplo para buscar por nombre.
             Materias buscarMateria = new Materias(null, nombremateria, null);
@@ -147,7 +147,7 @@ public class MateriasCRUD {
     }
 
     public List<String> obtenerMateriasPorNivel(String nivelEducativo) {
-        ObjectContainer base = Db4o.openFile("C:\\Base\\Proyecto.yap");
+        ObjectContainer base = Db4o.openFile(modelo.Configuracion.rutaBaseDatos());
         List<String> materias = new ArrayList<>();
 
         try {
@@ -166,7 +166,7 @@ public class MateriasCRUD {
     }
 
     public int contarMaterias() {
-    ObjectContainer base = Db4o.openFile("C:\\Base\\Proyecto.yap");
+    ObjectContainer base = Db4o.openFile(modelo.Configuracion.rutaBaseDatos());
 
     // Consultamos todas las materias
     ObjectSet<Materias> resultado = base.query(Materias.class);

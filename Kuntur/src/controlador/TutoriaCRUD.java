@@ -22,7 +22,7 @@ public class TutoriaCRUD {
 
     // Método para crear una tutoría en la base de datos
     public void crearTutoria(Tutoria tutoria) {
-        ObjectContainer base = Db4o.openFile("C:\\Base\\Proyecto.yap");
+        ObjectContainer base = Db4o.openFile(modelo.Configuracion.rutaBaseDatos());
         base.store(tutoria); // Guardamos la tutoría
         base.commit();  // Confirmamos cambios
         base.close();
@@ -30,7 +30,7 @@ public class TutoriaCRUD {
 
     // Método para comprobar si una tutoría existe en la base de datos por su ID
     public int comprobarTutoria(String idTutoria) {
-        ObjectContainer base = Db4o.openFile("C:\\Base\\Proyecto.yap");
+        ObjectContainer base = Db4o.openFile(modelo.Configuracion.rutaBaseDatos());
         Tutoria tutoria = new Tutoria(idTutoria, null, null, "", "", "", "", null, "", "", "", "", "", ""); // Creamos un ejemplo con solo el ID
         ObjectSet<Tutoria> resultado = base.queryByExample(tutoria);
 
@@ -46,7 +46,7 @@ public class TutoriaCRUD {
     public int actualizarTutoria(Tutoria tutoriaActualizada) {
         ObjectContainer base = null;
         try {
-            base = Db4o.openFile("C:\\Base\\Proyecto.yap");
+            base = Db4o.openFile(modelo.Configuracion.rutaBaseDatos());
 
             // Depuración: Verificar los valores de la tutoría actualizada
             System.out.println("Actualizando tutoría con ID: " + tutoriaActualizada.getIdTutoria());
@@ -95,7 +95,7 @@ public class TutoriaCRUD {
     public int eliminarTutoria(Tutoria tutoria) {
         ObjectContainer base = null;
         try {
-            base = Db4o.openFile("C:\\Base\\Proyecto.yap");
+            base = Db4o.openFile(modelo.Configuracion.rutaBaseDatos());
 
             // Buscar la tutoría utilizando el objeto recibido
             ObjectSet<Tutoria> resultado = base.queryByExample(tutoria);
@@ -125,7 +125,7 @@ public class TutoriaCRUD {
     // Método para listar todas las tutorías
     public List<Tutoria> listarTutorias() {
         List<Tutoria> tutorias = new ArrayList<>();
-        ObjectContainer base = Db4o.openFile("C:\\Base\\Proyecto.yap");
+        ObjectContainer base = Db4o.openFile(modelo.Configuracion.rutaBaseDatos());
 
         // Consultamos todas las tutorías
         ObjectSet<Tutoria> resultado = base.query(Tutoria.class);
@@ -141,7 +141,7 @@ public class TutoriaCRUD {
     // Método para obtener una tutoría por su ID
     public Tutoria obtenerTutoriaPorId(String idTutoria) {
         // Abre la base de datos
-        ObjectContainer base = Db4o.openFile("C:\\Base\\Proyecto.yap");
+        ObjectContainer base = Db4o.openFile(modelo.Configuracion.rutaBaseDatos());
 
         try {
             // Crea un objeto Tutoria solo con el idTutoria para hacer la búsqueda
@@ -170,7 +170,7 @@ public class TutoriaCRUD {
         ObjectContainer base = null;
         try {
             // Abrir la base de datos
-            base = Db4o.openFile("C:\\Base\\Proyecto.yap");
+            base = Db4o.openFile(modelo.Configuracion.rutaBaseDatos());
 
             // Crear un objeto de tutoría con los parámetros relevantes
             Tutoria tutoriaEjemplo = new Tutoria(null, new Horarios(horaInicio, horaFin, fecha), null, "", "", "", nombreMateria, null, "", "", "", "", "", "");
@@ -194,7 +194,7 @@ public class TutoriaCRUD {
     public boolean verificarDisponibilidadTutor(String nombreTutor, String horaInicio, String horaFin, Date fecha) {
         ObjectContainer base = null;
         try {
-            base = Db4o.openFile("C:\\Base\\Proyecto.yap");
+            base = Db4o.openFile(modelo.Configuracion.rutaBaseDatos());
 
             // Consultar todas las tutorías del tutor
             ObjectSet<Tutoria> tutorias = base.query(Tutoria.class);
@@ -240,7 +240,7 @@ public class TutoriaCRUD {
     }
 
     public void actualizarCalificacionYObservacion(String idTutoria, String calificacion, String observacion, String estado) {
-        ObjectContainer base = Db4o.openFile("C:\\Base\\Proyecto.yap");
+        ObjectContainer base = Db4o.openFile(modelo.Configuracion.rutaBaseDatos());
 
         try {
             // Buscar la tutoría por ID
@@ -265,7 +265,7 @@ public class TutoriaCRUD {
         ObjectContainer base = null;
         try {
             // Abrir la base de datos
-            base = Db4o.openFile("C:\\Base\\Proyecto.yap");
+            base = Db4o.openFile(modelo.Configuracion.rutaBaseDatos());
 
             // Buscar la tutoría por su ID
             Query query = base.query();
@@ -359,7 +359,7 @@ public class TutoriaCRUD {
 
     public int contarTutoriasAceptadas(String nomTutor) {
         int contador = 0;
-        ObjectContainer base = Db4o.openFile("C:\\Base\\Proyecto.yap");
+        ObjectContainer base = Db4o.openFile(modelo.Configuracion.rutaBaseDatos());
 
         // Consultamos todas las tutorías
         ObjectSet<Tutoria> resultado = base.query(Tutoria.class);
@@ -377,7 +377,7 @@ public class TutoriaCRUD {
     
     public int contarTutoriasPendientes(String nomTutor) {
     int contador = 0;
-    ObjectContainer base = Db4o.openFile("C:\\Base\\Proyecto.yap");
+    ObjectContainer base = Db4o.openFile(modelo.Configuracion.rutaBaseDatos());
 
     // Consultamos todas las tutorías
     ObjectSet<Tutoria> resultado = base.query(Tutoria.class);
@@ -395,7 +395,7 @@ public class TutoriaCRUD {
 
     public int contarTutoriasCalificadas(String nomTutor) {
         int contador = 0;
-        ObjectContainer base = Db4o.openFile("C:\\Base\\Proyecto.yap");
+        ObjectContainer base = Db4o.openFile(modelo.Configuracion.rutaBaseDatos());
 
         // Consultamos todas las tutorías
         ObjectSet<Tutoria> resultado = base.query(Tutoria.class);
@@ -413,7 +413,7 @@ public class TutoriaCRUD {
     
     public int contarTutoriasFinales(String nomTutor) {
     int contador = 0;
-    ObjectContainer base = Db4o.openFile("C:\\Base\\Proyecto.yap");
+    ObjectContainer base = Db4o.openFile(modelo.Configuracion.rutaBaseDatos());
 
     // Consultamos todas las tutorías
     ObjectSet<Tutoria> resultado = base.query(Tutoria.class);

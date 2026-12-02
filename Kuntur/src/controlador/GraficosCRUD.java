@@ -51,7 +51,7 @@ import org.jfree.ui.RectangleInsets;
 public class GraficosCRUD {
 
     public GraficosEstyTut obtenerGraficosEstyTut() {
-        ObjectContainer base = Db4o.openFile("C:\\Base\\Proyecto.yap");
+        ObjectContainer base = Db4o.openFile(modelo.Configuracion.rutaBaseDatos());
         System.out.println("Abriendo base de datos");
 
         GraficosEstyTut graficosEstyTut = new GraficosEstyTut();

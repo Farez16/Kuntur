@@ -31,6 +31,19 @@ public final class Configuracion {
         return get(clave, "");
     }
 
+    /**
+     * Ruta del archivo db4o. Se lee de DB_PATH; por defecto data/kuntur.yap
+     * (relativa a la carpeta desde donde se ejecuta la app). Crea la carpeta si falta.
+     */
+    public static String rutaBaseDatos() {
+        java.io.File archivo = new java.io.File(get("DB_PATH", "data/kuntur.yap"));
+        java.io.File carpeta = archivo.getAbsoluteFile().getParentFile();
+        if (carpeta != null && !carpeta.exists()) {
+            carpeta.mkdirs();
+        }
+        return archivo.getPath();
+    }
+
     private static Properties cargarArchivo() {
         Properties props = new Properties();
         try (InputStream in = new FileInputStream(ARCHIVO)) {

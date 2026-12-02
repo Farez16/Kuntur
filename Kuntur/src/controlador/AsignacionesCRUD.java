@@ -13,13 +13,13 @@ public class AsignacionesCRUD {
 
     public void crearAsignacion(Asignaciones materia) {
         // Guardamos la persona en la base de datos
-        ObjectContainer base = Db4o.openFile("C:\\Base\\Proyecto.yap");
+        ObjectContainer base = Db4o.openFile(modelo.Configuracion.rutaBaseDatos());
         base.store(materia);
         base.close();
     }
 
     public int comprobarMateria(String Idmateria) {
-        ObjectContainer base = Db4o.openFile("C:\\Base\\Proyecto.yap");
+        ObjectContainer base = Db4o.openFile(modelo.Configuracion.rutaBaseDatos());
         // Crear un ejemplo de Persona con solo el ID proporcionado
         ObjectSet<Asignaciones> resultado = base.queryByExample(new Asignaciones(Idmateria, null, null));
         // Verificamos si el resultado está vacío
@@ -34,7 +34,7 @@ public class AsignacionesCRUD {
     }
 
     public Asignaciones obtenerMateria(String Idmateria) {
-        ObjectContainer base = Db4o.openFile("C:\\Base\\Proyecto.yap");
+        ObjectContainer base = Db4o.openFile(modelo.Configuracion.rutaBaseDatos());
         try {
             // Crear el objeto ejemplo para buscar.
             Asignaciones buscarMateria = new Asignaciones(Idmateria, null, null);
@@ -53,7 +53,7 @@ public class AsignacionesCRUD {
     }
 
     public boolean actualizarMateria(Asignaciones materiaActualizada) {
-        ObjectContainer base = Db4o.openFile("C:\\Base\\Proyecto.yap");
+        ObjectContainer base = Db4o.openFile(modelo.Configuracion.rutaBaseDatos());
         try {
             // Crear una persona con el ID para buscar en la base de datos
             Asignaciones materiaBuscada = new Asignaciones(materiaActualizada.getCodigoAsignacion(), null, null);
@@ -81,7 +81,7 @@ public class AsignacionesCRUD {
     }
 
     public int eliminarMateria(String Idmateria) {
-        ObjectContainer base = Db4o.openFile("C:\\Base\\Proyecto.yap");
+        ObjectContainer base = Db4o.openFile(modelo.Configuracion.rutaBaseDatos());
         try {
             // 1. Verificar si la asignación existe
             Asignaciones plantilla = new Asignaciones(Idmateria, null, null);
@@ -112,7 +112,7 @@ public class AsignacionesCRUD {
     }
 
     public List<Asignaciones> buscarMaterias() {
-        ObjectContainer base = Db4o.openFile("C:\\Base\\Proyecto.yap");
+        ObjectContainer base = Db4o.openFile(modelo.Configuracion.rutaBaseDatos());
         Asignaciones buscarMateria = new Asignaciones(null, null, null);
         ObjectSet resultadoBusqueda = base.get(buscarMateria);
         List<Asignaciones> materias = new ArrayList<>();
@@ -127,7 +127,7 @@ public class AsignacionesCRUD {
 
     public List<Asignaciones> listarAsignaciones() {
         List<Asignaciones> tutores = new ArrayList<>();
-        ObjectContainer base = Db4o.openFile("C:\\Base\\Proyecto.yap");
+        ObjectContainer base = Db4o.openFile(modelo.Configuracion.rutaBaseDatos());
 
         // Realizamos una consulta para obtener todos los Tutores guardados en la base
         ObjectSet<Asignaciones> resultado = base.query(Asignaciones.class);
@@ -142,7 +142,7 @@ public class AsignacionesCRUD {
     }
 
     public List<String> obtenerTutoresPorMateria(String materia) {
-        ObjectContainer base = Db4o.openFile("C:\\Base\\Proyecto.yap");
+        ObjectContainer base = Db4o.openFile(modelo.Configuracion.rutaBaseDatos());
         List<String> tutores = new ArrayList<>();
 
         try {
@@ -172,7 +172,7 @@ public class AsignacionesCRUD {
     }
 
     public int contarAsignaciones() {
-        ObjectContainer base = Db4o.openFile("C:\\Base\\Proyecto.yap");
+        ObjectContainer base = Db4o.openFile(modelo.Configuracion.rutaBaseDatos());
 
         // Consultamos todas las asignaciones
         ObjectSet<Asignaciones> resultado = base.query(Asignaciones.class);

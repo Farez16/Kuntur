@@ -46,7 +46,7 @@ public class Ventana_Eliminar_Asignacion extends javax.swing.JFrame {
     }
 
     public void CrearId() {
-        ObjectContainer Base = Db4o.openFile("C:\\Base\\Proyecto.yap");
+        ObjectContainer Base = Db4o.openFile(modelo.Configuracion.rutaBaseDatos());
         Asignaciones tamaño = new Asignaciones();
 
         ObjectSet<Asignaciones> resultado = Base.get(tamaño);
@@ -543,7 +543,7 @@ public class Ventana_Eliminar_Asignacion extends javax.swing.JFrame {
     // End of variables declaration//GEN-END:variables
 
     public void cargarMateriasEnComboBox() {
-        ObjectContainer base = Db4o.openFile("C:\\Base\\Proyecto.yap");
+        ObjectContainer base = Db4o.openFile(modelo.Configuracion.rutaBaseDatos());
 
         try {
             // Consultar todas las categorías en la base de datos
@@ -565,7 +565,7 @@ public class Ventana_Eliminar_Asignacion extends javax.swing.JFrame {
     }
 
     public void cargarTutoresEnComboBox() {
-        ObjectContainer base = Db4o.openFile("C:\\Base\\Proyecto.yap");
+        ObjectContainer base = Db4o.openFile(modelo.Configuracion.rutaBaseDatos());
 
         try {
             // Consultar todas las categorías en la base de datos
@@ -638,7 +638,7 @@ public class Ventana_Eliminar_Asignacion extends javax.swing.JFrame {
     }
 
     private void EnviarDatosClienteSeleccionado(String idUsuario) {
-        ObjectContainer base = Db4o.openFile("C:\\Base\\Proyecto.yap");
+        ObjectContainer base = Db4o.openFile(modelo.Configuracion.rutaBaseDatos());
 
         try {
             Query query = base.query();

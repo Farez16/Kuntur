@@ -443,7 +443,7 @@ public class Ventana_Tutorias_Finalizadas extends javax.swing.JFrame {
     // End of variables declaration//GEN-END:variables
 
 public void cargarMateriasEnComboBox() {
-        ObjectContainer base = Db4o.openFile("C:\\Base\\Proyecto.yap");
+        ObjectContainer base = Db4o.openFile(modelo.Configuracion.rutaBaseDatos());
 
         try {
             // Consultar todas las materias en la base de datos

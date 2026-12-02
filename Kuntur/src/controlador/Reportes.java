@@ -26,7 +26,7 @@ import modelo.Admin;
 
 public class Reportes {
 
-    private static final String DB_PATH = "C:\\Base\\Proyecto.yap";
+    private static final String DB_PATH = modelo.Configuracion.rutaBaseDatos();
      // Asegúrate de declarar la variable adminActual
     private Admin adminActual;
 

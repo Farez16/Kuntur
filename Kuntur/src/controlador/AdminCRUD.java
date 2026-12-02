@@ -22,14 +22,14 @@ public class AdminCRUD {
     admin.setApellido2(admin.getApellido2().toUpperCase());
     admin.setSexo(admin.getSexo().toUpperCase());
     admin.setProvincia(admin.getProvincia().toUpperCase());
-        ObjectContainer base = Db4o.openFile("C:\\Base\\Proyecto.yap");
+        ObjectContainer base = Db4o.openFile(modelo.Configuracion.rutaBaseDatos());
         base.store(admin);
         base.close();
     }
 
     // Método para comprobar si un admin existe en la base de datos por su ID
     public int comprobarAdmin(String cedula) {
-        ObjectContainer base = Db4o.openFile("C:\\Base\\Proyecto.yap");
+        ObjectContainer base = Db4o.openFile(modelo.Configuracion.rutaBaseDatos());
         Admin admin = new Admin();
         admin.setCedula(cedula);
         // Crear un ejemplo de Persona con solo el ID proporcionado
@@ -45,7 +45,7 @@ public class AdminCRUD {
     }
 
     public int actualizarAdmin(Admin adminActualizado) {
-        ObjectContainer base = Db4o.openFile("C:\\Base\\Proyecto.yap");
+        ObjectContainer base = Db4o.openFile(modelo.Configuracion.rutaBaseDatos());
         // Buscamos al admin en la base de datos usando el ID (cédula)
         ObjectSet<Admin> resultado = base.queryByExample(adminActualizado);
         // Si no se encuentra el admin, retornamos 0
@@ -85,7 +85,7 @@ public class AdminCRUD {
         if (adminExiste == 0) {
             return 0; // Admin no encontrado
         } else {
-            ObjectContainer base = Db4o.openFile("C:\\Base\\Proyecto.yap");
+            ObjectContainer base = Db4o.openFile(modelo.Configuracion.rutaBaseDatos());
             Admin admin = new Admin();
             admin.setCedula(cedula); // Buscamos al Admin por su cédula
             ObjectSet<Admin> resultado = base.queryByExample(admin);
@@ -105,7 +105,7 @@ public class AdminCRUD {
 
     public List<Admin> listarAdmins() {
         List<Admin> admins = new ArrayList<>();
-        ObjectContainer base = Db4o.openFile("C:\\Base\\Proyecto.yap");
+        ObjectContainer base = Db4o.openFile(modelo.Configuracion.rutaBaseDatos());
 
         // Realizamos una consulta para obtener todos los Admins guardados en la base
         ObjectSet<Admin> resultado = base.query(Admin.class);
@@ -120,7 +120,7 @@ public class AdminCRUD {
     }
 
     public String obtenerPasswordPorCedula(String cedula) {
-        ObjectContainer base = Db4o.openFile("C:\\Base\\Proyecto.yap");
+        ObjectContainer base = Db4o.openFile(modelo.Configuracion.rutaBaseDatos());
         Admin admin = new Admin();
         admin.setCedula(cedula);
 
@@ -138,7 +138,7 @@ public class AdminCRUD {
         }
     }
      public Admin obtenerAdminPorCedula(String cedula) {
-        ObjectContainer base = Db4o.openFile("C:\\Base\\Proyecto.yap");
+        ObjectContainer base = Db4o.openFile(modelo.Configuracion.rutaBaseDatos());
         Admin admin = new Admin();
         admin.setCedula(cedula);
 
